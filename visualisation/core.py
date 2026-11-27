@@ -658,7 +658,7 @@ def plot_ratio(
             # so here line colour can encode a specific parameter value
             if legend_colours is None:
                 line_colour = (
-                    COLOURS[0]
+                    get_colour(i)
                     if multi_group_context == MultiGroupContext.CONSERVATOR_INNOVATOR
                     else get_colour(attribute_idx)
                 )
