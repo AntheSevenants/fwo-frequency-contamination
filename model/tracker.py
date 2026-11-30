@@ -76,6 +76,15 @@ class Tracker:
         )
 
     @property
+    def __boost_loss_rate__(self) -> np.ndarray:
+        return np.array(
+            [
+                self.__ambiguity_avoidance_rate__,
+                self.__constructional_contamination_rate__,
+            ]
+        )
+
+    @property
     def __ambiguity_avoidance_rate__(self) -> float:
         intended_state = model.enums.State.get_state(
             model.enums.Construction.A, model.enums.Contamination.CONTAMINATED

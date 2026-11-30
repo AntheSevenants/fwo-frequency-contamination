@@ -651,6 +651,12 @@ def plot_ratio(
         if _max_data is not None:
             _max_data = _max_data[:, :, :, filter_dimension]
 
+    internal_legend_split = (
+        len(value_lists) == 1
+        and value_lists[0].shape[1] >= 2
+        and legend_colour_labels is not None
+    )
+
     for attribute_idx, matrix in enumerate(value_lists):
         for i in range(matrix.shape[1]):
             # Line colour normally indicates the construction
@@ -678,7 +684,10 @@ def plot_ratio(
                 )
             else:
                 if legend_style_labels is None:
-                    legend_label = legend_colour_labels[attribute_idx]
+                    if multi_group_context == MultiGroupContext.AGGREGATE_EXTENSION:
+                        legend_label = legend_colour_labels[attribute_idx]
+                    else:
+                        legend_label = legend_colour_labels[i]
                 else:
                     legend_label = None
 
@@ -766,6 +775,8 @@ def plot_ratio(
         else:
             raise ValueError("Legend titles count cannot exceed 2")
     elif legend_titles is None and num_groups > 1:
+        ax.legend()
+    elif internal_legend_split:
         ax.legend()
 
     output_fig = get_ax_figure(ax)
