@@ -248,3 +248,58 @@ In specific contexts, however, even though $p(T) \cdot p(TX) > p(C)$ or $p(T) \c
 - De ‘boost’ weegt harder door dan het ‘verlies’ wanneer het lexeem in kwestie frequenter is in TX dan in C. Het ‘verlies’ weegt harder door dan de ‘boost’ wanneer het lexeem in kwestie frequenter is in C dan in TX. Dat leidt tot de volgende voorspellingen
     - Bij lexemen waar TX frequenter is dan C verwachten we sterkere constructionele contaminatie dan bij lexemen waar C frequenter is dan TX
     - In Nederland verwachten we minder constructionele contaminatie dan in België omdat TX daar zo onbekend is (bij de partitieve genitief)[DP2.1]
+
+## Corpus study
+
+Through our implementations of the chunking-based and the ambiguity-based explanations of constructional contamination, we know that both theories predict different outcomes in different scenarios. The chunking-based explanation always predicts contamination, regardless of the relative frequencies of $TX$ and $C$. The ambiguity-based explanation predicts either ambiguity avoidance or constructional contamination, depending on the relative frequencies of $TX$ and $C$, and, in rare cases, how often they occur in ambiguous contexts. In order to assess the plausibility of each of these explanations, we investigate to what extent the predictions of both explanations are borne out in a corpus study.
+
+### Translating simulation outcomes to a corpus study
+
+How can we use a corpus study to make claims about the validity of mechanisms tested in a computer simulation, however? In this case, we can exploit the fact that adjusting the prior probability distribution between $T$ and $C$ has different effects in the two mechanisms tested. For the chunking-based mechanism, it holds true that the higher the probability of $T$, the slower or less performant constructional contamination will be: the chunk associated with $TX$ and $C$ enjoys more entrenchment when $C$ is more likely. The higher $p(T)$, the fewer opportunities there are for a construction $C$ to strengthen the contamination chunk. The same effect also holds for the ambiguity-based mechanism, when $p(T) \cdot p(TX) > p(C)$: whenever an ambiguous form is uttered, it is recognised as $TX$, which causes a rise in constructional contamination. Given equal ambiguity for both constructions, more $C$ leads to more forms that are guaranteed to be interpreted as $TX$, and thus stronger contamination. Contrastively, when $p(T) \cdot p(TX) < p(C)$, higher $p(T)$ gives rise to stronger ambiguity avoidance. Because ambiguous forms are guaranteed to be interpreted as $C$, the higher $p(T)$, the faster $TX$ will lose entrenchment to $C$, and the more ambiguity avoidance we see. In short, when $T$ is less frequent than $C$, the chunking-based model predicts a *negative* correlation between $p(T)$ and the strength of constructional contamination, whereas the ambiguity-based model predicts a *positive* correlation. This is a property we can test empirically.
+
+### Dataset and variables
+
+We requested the data from the seminal article on constructional contamination [@pijpops_constructional_2016][^thank-you], and we will reuse these data here to test the claims made by our agent-based models. The @pijpops_constructional_2016 dataset describes the use of *-s* in the partitive genitive in Dutch. We briefly reintroduce the examples we gave in @sec-introduction:
+
+15. *iets verkeerd(s)* gegeten  
+    [something wrong] [eaten]  
+    $TX$: *iets verkeerd*, $TY$: *iets verkeerds*
+16. *iets verkeerd* geïnterpreteerd  
+    [something] [wrongly interpreted]  
+    $C$: *iets verkeerd*
+
+In (15), adjective *verkeerd* modifies *iets*, whereas in (16), adverb *verkeerd* modifies verb *geïnterpreteerd*. Because of the formal overlap, *iets verkeerd* ($C$, 16) is nonetheless confused with *iets verkeerd* ($TX$, without *-s*, 15), causing contamination effects.
+
+The dataset from @pijpops_constructional_2016 collects `TODO` attestations of quantifier-adjective sequences, annotated for `TODO` variables. We give an overview of these variables in @tbl-dataset-variables.
+
+| Variable | Possible values |
+| --- | --- |
+| Use of *-s* | *-s*, no *-s* |
+| Construction | $T$ (partitive genitive), $C$ (not partitive genitive), ambiguous |
+| Variety | Belgium, The Netherlands |
+| Register | TODO |
+| Quantifier | TODO |
+| Lexeme | TODO |
+| Phrase | Every unique combination of Quantifier + Lexeme |
+: An overview of all variables in the @pijpops_constructional_2016 dataset. {#tbl-dataset-variables}
+
+[^thank-you] We thank Dirk Pijpops and Freek Van de Velde for making available their original dataset for reuse in this article.
+
+For this follow-up study, we aim to operationalise the frequency ratios of $T$ and $C$, but the dataset also contains ambiguous instances that could not reliably be annotated as either construction. While this is not ideal, we made the decision to remove these instances from our analysis, since we cannot estimate what construction the speaker intended to utter. This left us with `TODO` instances.
+
+Next, we devised a ratio that expresses, for each lexeme, how often it appears as a partitive genitive (or not), according to the formula in @eq-todo. We compute a ratio of non-partitive genitive uses and partitive genitive uses and use Laplace Smoothing [TODO] to prevent division by zero. Additionally, we transform this ratio to the log domain, so positive values express frequent partitive genitive use, and positive values express frequent non-partitive genitive use.
+
+$$
+\log\left(\frac{\text{# partitive genitive} + 1}{\text{# non-partitive genitive} + 1}\right)
+$$
+
+Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-dataset-additional-variables gives an overview of the variables we added to the dataset.
+
+| Variable | Possible values |
+| --- | --- |
+| T/C Ratio | $-\infty$ - $+\infty$ |
+| Dominance | $T$, $C$ |
+: An overview of all variables we added to the @pijpops_constructional_2016 dataset. {#tbl-dataset-additional-variables}
+
+## Analysis and results
+
