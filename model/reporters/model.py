@@ -74,6 +74,10 @@ model_reporters_base = {
         property_name="__constructional_contamination_rate__",
         reporter_types=[ReporterType.AS_IS],
     ),
+    "boost_loss_rate": ModelReporter(
+        property_name="__boost_loss_rate__",
+        reporter_types=[ReporterType.AS_IS],
+    ),
     "decision_entropy": ModelReporter(
         property_name="decision_entropy",
         reporter_types=[ReporterType.MEAN, ReporterType.MEDIAN],

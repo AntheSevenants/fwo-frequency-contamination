@@ -138,6 +138,7 @@ aggregate_column_configs = {
     "constructional_contamination_rate": AggregateColumnConfig(
         data_column="constructional_contamination_rate"
     ),
+    "boost_loss_rate": AggregateColumnConfig(data_column="boost_loss_rate"),
 }
 
 

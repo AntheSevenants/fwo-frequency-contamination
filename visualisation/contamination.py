@@ -83,6 +83,32 @@ def plot_contamination_rate(
     )
 
 
+def plot_boost_loss(
+    data: Union[model.model.ContaminationModel, List[List[float]]],
+    attributes: str | List[str] = "boost_loss_rate",
+    **kwargs: Any,
+) -> Tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]:
+    """Plot the mean or median contamination rate across agents.
+
+    Args:
+        data (Union[model.model.ContaminationModel, List[List[float]]): Either a model instance or a list of values.
+        attributes (str | List[str]): The column to fetch data from. Always supply, even if input data is not a model, so dimensionality of the data can be assessed. Defaults to "boost_loss_rate".
+        **kwargs: Additional keyword arguments passed to parent plotting function.
+
+    Returns:
+        Tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]: The finished graph
+    """
+
+    return visualisation.core.plot_ratio(
+        data,
+        attributes,
+        ylim=[0, 1],
+        title="Mean ambiguity avoidance and contamination rate per construction across agents",
+        legend_colour_labels=["Ambiguity avoidance rate", "Contamination rate"],
+        **kwargs,
+    )
+
+
 def plot_predictor_probs(
     data: Union[model.model.ContaminationModel, List[List[float]]],
     attributes: str | List[str] = "predictor_probs",
@@ -103,5 +129,6 @@ def plot_predictor_probs(
         data,
         attributes,
         title="Predictor probabilities across agents",
+        legend_colour_labels=["A CONT PROD PROB", "B PROB"],
         **kwargs,
     )

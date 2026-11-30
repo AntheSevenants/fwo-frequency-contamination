@@ -42,7 +42,7 @@ class GraphConfig:
     model_reporter: bool = (
         False  # Is this a model reporter (True) or an agent reporter? (False)
     )
-    reporter_type: int = model.reporters.agent.ReporterType.MEAN  # MEAN, MEDIAN, NONE
+    reporter_type: int = model.reporters.agent.ReporterType.MEDIAN  # MEAN, MEDIAN, NONE
     data_columns: List[str] = field(default_factory=lambda: [])
     agent_types: List[int | None] = field(
         default_factory=lambda: [model.reporters.agent.AgentType.ALL]
@@ -96,7 +96,6 @@ class GraphConfig:
                         reporter_name, self.reporter_type
                     )
                 ]
-            print(self.data_columns)
             return
 
         for reporter_name in reporter_names:
@@ -261,6 +260,16 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
         aggregate_extension=True,
         interactive_args=["step"],
     ),
+    "boost_loss": GraphConfig(
+        reporter_name=["boost_loss_rate"],
+        plot_func=visualisation.contamination.plot_boost_loss,
+        # agent_types=[model.enums.Group.GROUP_A, model.enums.Group.GROUP_B],
+        common_args=["x_scale_factor", "min_data", "max_data"],
+        model_reporter=True,
+        reporter_type=model.reporters.model.ReporterType.AS_IS,
+        aggregate_extension=True,
+        interactive_args=["step"],
+    ),
     "prediction_probs": GraphConfig(
         reporter_name="prediction_probs",
         model_reporter=True,
@@ -273,11 +282,11 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
     ),
     "contamination_mosaic": MosaicConfig(
         layout=[
-            ["contamination", "entropy", "prediction_probs"],
-            ["ambiguity_avoidance_rate", "contamination_rate"],
+            ["contamination", "entropy"],
+            ["boost_loss", "prediction_probs"],
         ],
         aggregate_extension=True,
-        size=(18, 12),
+        size=(12, 12),
     ),
     "communicative_confusion": GraphConfig(
         context=GraphContext.ANY,
