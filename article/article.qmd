@@ -355,13 +355,7 @@ df <- df_full
 remove(df_full)
 ```
 
-Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-dataset-additional-variables gives an overview of the variables we added to the dataset. @tbl-adjective-counts shows the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of the lexemes.
-
-| Variable | Possible values |
-| --- | --- |
-| T/C Ratio | $-\infty$ - $+\infty$ |
-| Dominance | $T$, $C$ |
-: An overview of all variables we added to the @pijpops_constructional_2016 dataset. {#tbl-dataset-additional-variables}
+Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-adjective-counts shows the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of the lexemes.
 
 ```{r adjective-counts}
 #| echo: FALSE
