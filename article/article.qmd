@@ -280,8 +280,8 @@ For this model as well, we varied several parameters, given in @tbl-ambiguity-pa
 | --- | --- | --- |
 | $\alpha$ | Probability of $T$. Probability of $C$ is $1 - \alpha$ | $0.2$, $0.4$, $0.5$, $0.6$, $0.8$ |
 | $\omega$| Probability of $TX$. Probability of $TY$ is $1 - \omega$ | $0.0$, $0.2$, $0.4$, $0.5$, $0.6$, $0.8$|
-| $\epsilon_{TX}$ | Ambiguity of utterances with construction $TX$. | $0.2$, $0.8$ TODO |
-| $\epsilon_{C}$ | Ambiguity of utterances with construction $C$. | $0.2$, $0.8$ TODO |
+| $\epsilon_{TX}$ | Ambiguity of utterances with construction $TX$. | $0.0$ to $0.95$, in increments of $0.05$ |
+| $\epsilon_{C}$ | Ambiguity of utterances with construction $C$. | $0.0$ to $0.95$, in increments of $0.05$ |
 : An overview of all parameters in the simulation and their values, for the ambiguity-based model. {#tbl-ambiguity-parameters}
 
 The results of the ambiguity-based model are more difficult to interpret than those of the chunking-based model, in part due to the increased dimensionality of the parameter space. We show the `TODO` different unique parameter combinations and their outcomes in @tbl-todo in the Appendix, but in general, there are three possible outcomes to be discerned across parameter permutations. In the first outcome, ambiguity avoidance, the entrenchment of construction $TX$ diminishes over time, and $T$ and $C$ evolve to having distinct forms. In the second outcome, constructional contamination, the share of $TX$ increases, to the detriment of $TY$. In the third outcome, both can occur: some model runs show ambiguity avoidance, others constructional contamination, although the values for the different parameters remain equal. We show an example of these three situations in TODO.
@@ -351,17 +351,17 @@ df_scoped <- read_tsv("../corpus_study/data/pijpops_vandevelde_2016/datasets/dat
 df_scoped$S <- factor(df_scoped$S)
 ```
 
-The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables.
+The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables [after @pijpops_multivariate_2018].
 
 | Variable | Possible values |
 | --- | --- |
 | Use of *-s* | *-s*, no *-s* |
 | Construction | $T$ (partitive genitive), $C$ (not partitive genitive), ambiguous |
-| Variety | Belgium, The Netherlands |
-| Register | TODO |
-| Quantifier | TODO |
-| Lexeme | TODO |
-| Phrase | Every unique combination of Quantifier + Lexeme |
+| Variety | *Belgium*, *The Netherlands* |
+| Register | *chat*, *e-mail*, *mass newspaper*, *quality newspaper* |
+| Quantifier | *iets*, *niets*, *veel*, *wat*, *weinig*, *zoveel* |
+| Adjective | *beter*, *leuk*, *nieuw*, *goed* ... |
+| Frequency | Frequency of the phrase (unique combination of Quantifier + Adjective), log-transformed |
 : An overview of all variables in the @pijpops_constructional_2016 dataset. {#tbl-dataset-variables}
 
 [^thank-you]: We thank Dirk Pijpops and Freek Van de Velde for making available their original dataset for reuse in this article.
@@ -570,7 +570,7 @@ ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group))
   labs(x = "p(T)", y = "Contamination probability", fill = "Dominance", color = "Dominance")
 ```
 
-## Conclusions & discussion
+## Conclusions and discussion
 
 In this article, we tested two explanations for constructional contamination, a chunking-based and an ambiguity-based explanation. Using an agent-based model, we found that the two explanations predict different behaviour in different circumstances: while the ambiguity-based explanation predicts contamination only when target instances are more frequent than contaminating instances, the chunking-based explanation predicts contamination in all cases. We then tested the relation between target construction, contaminating construction and the occurrence contamination in a corpus study using data from @pijpops_constructional_2016. We found the relation between target and contaminating construction frequency to not bear out any difference in the occurrence of contamination. This gives ammunition to the chunking-based explanation of constructional contamination.
 
