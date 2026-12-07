@@ -76,7 +76,9 @@ formatn <- function(number) {
 }
 
 formatd <- function(number, nsmall=2) {
-    format(round(number, nsmall), nsmall=nsmall)
+  ifelse(is.na(number), 
+         "", 
+         format(round(number, nsmall), nsmall=nsmall))
 }
 
 formatp <- function(number) {
@@ -99,7 +101,7 @@ format_num_col <- Vectorize(format_num_col)
 format_table <- function(df) {
   df <- df %>% tidy
   
-  df$sig <- ifelse(df$p.value <= 0.05, "*", "")
+  df$sig <- ifelse(is.na(df$p.value), "", ifelse(df$p.value <= 0.05, "*", ""))
   
   df$estimate <- df$estimate %>% formatd(2)
   df$std.error <- df$std.error %>% formatd(2)
@@ -309,7 +311,7 @@ How can we use a corpus study to make claims about the validity of mechanisms te
 
 ### Dataset and variables
 
-We requested the data from the seminal article on constructional contamination [@pijpops_constructional_2016][^thank-you], and we will reuse these data here to test the claims made by our agent-based models. The @pijpops_constructional_2016 dataset describes the use of *-s* in the partitive genitive in Dutch. We briefly reintroduce the examples we gave in @sec-introduction:
+We requested the data from the seminal article on constructional contamination [@pijpops_constructional_2016][^thank-you], and we will reuse these data here to test the claims made by our agent-based models. The @pijpops_constructional_2016 dataset [based on a dataset from @pijpops_multivariate_2018] describes the use of *-s* in the partitive genitive in Dutch. We briefly reintroduce the examples we gave in @sec-introduction:
 
 15. *iets verkeerd(s)* gegeten  
     [something wrong] [eaten]  
@@ -512,7 +514,15 @@ model_mixed <- glmer(
 )
 ```
 
-To analyse the relation between $p(T)$, $p(C)$ and constructional contamination statistically, we built a mixed-effects logistic regression analysis with the use of *-s* as the outcome variable, $p(T)$, *Dominance*, *Variety*, *Register* and *Frequency* as fixed effects (with $p(T)$ and *Dominance* in interaction), and *Quantifier* and *Adjective* as random effects. @tbl-regression-result shows the outcome of the regression. Our control variables, *Variety*, *Register* and *Frequency* behave as in @pijpops_constructional_2016, which is reassuring. To interpret our variables of interest, we look at @fig-regression-output. As a reminder, for both the chunking- and ambiguity-based explanations, we expect $C$-dominance to lead to a decrease in contamination as $p(T)$ increases. Additionally, for $T$-dominance, the chunking-based explanation predicts a decrease in contamination as $p(T)$ increases, while the ambiguity-based explanation predicts an increase in contamination. @fig-regression-output clearly shows, for both dominance profiles, a decrease in contamination as $p(T)$ increases. Our results thus speak in favour of the chunking-based explanation of constructional contamination, because real-life contamination behaviour, at least in the partitive genitive in Dutch, mirrors the behaviour produced by the chunking-based explanation in our agent-based model.
+To analyse the relation between $p(T)$, $p(C)$ and constructional contamination statistically, we built a mixed-effects logistic regression analysis, with the use of *-s* as the response variable. [p(t)]{.smallcaps}[^centring], [dominance]{.smallcaps}, [variety]{.smallcaps}, [register]{.smallcaps} and [frequency]{.smallcaps} are entered as fixed effects ([p(t)]{.smallcaps} and [dominance]{.smallcaps} in interaction). There is no need to include $p(C)$ in the regression, since it is the complement of $p(T)$. Following @pijpops_constructional_2018, we enter [quantifier]{.smallcaps} and [adjective]{.smallcaps} as random effects.
+
+[^centring]: We centred the variable [(T)]{.smallcaps} around the mean to help with convergence.
+
+@tbl-regression-result shows the outcome of the regression. Control variables [variety]{.smallcaps} and [register]{.smallcaps} behave as in @pijpops_multivariate_2018 [116], while [frequency]{.smallcaps} now shows a positive effect instead of a negative one. We suspect this is due to the removal of ambiguous instances, and perhaps due to some variation now being explained by variable [p(t)]{.smallcaps}.
+
+To interpret the influence of [p(T)]{.smallcaps}, [dominance]{.smallcaps} and their interaction, we look at @fig-regression-output. As a reminder, for both the chunking- and ambiguity-based explanations, we expect $C$-dominance to lead to a decrease in contamination as $p(T)$ increases. Additionally, for $T$-dominance, the chunking-based explanation predicts a decrease in contamination as $p(T)$ increases, while the ambiguity-based explanation predicts an increase in contamination. @fig-regression-output clearly shows, for both dominance profiles, a decrease in contamination as $p(T)$ increases. While the interaction between [p(t)]{.smallcaps} and [dominance]{.smallcaps} is significant, the interaction does not lead to a reversal, like the ambiguity-based explanation predicts. The shift of the S-curve to the right for $T$-dominant construction is easily explained: $T$-dominant lexemes tend to occur more often as $T$, and therefore these lexemes have more chance to appear with *-s* from the start.
+
+Despite the significant interaction between [p(t)]{.smallcaps} and [dominance]{.smallcaps}, our results thus speak in favour of the chunking-based explanation of constructional contamination, because real-life contamination behaviour, at least in the partitive genitive in Dutch, mirrors the behaviour produced by the chunking-based explanation in our agent-based model.
 
 ```{r}
 #| echo: FALSE
@@ -522,14 +532,14 @@ To analyse the relation between $p(T)$, $p(C)$ and constructional contamination 
 regression_output_df <- model_mixed %>% format_table()
 regression_output_df$Predictor <- 
   c("(Intercept)", 
-  "p(T) (Centred)",
-  "Dominance: T",
-  "Variety: NL",
-  "Register: E-mail",
-  "Register: Mass newspapers",
-  "Register: Quality newspapers",
-  "Frequency (Log scale)",
-  "p(T) (Centred) x Dominance: T",
+  "p(T)",
+  "Dominance: *T*",
+  "Variety: *NL*",
+  "Register: *E-mail*",
+  "Register: *Mass newspapers*",
+  "Register: *Quality newspapers*",
+  "Frequency",
+  "p(T) $\\times$ Dominance: T",
   "Random effect: Adjective",
   "Random effect: Quantifier")
 regression_output_df
