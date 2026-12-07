@@ -64,6 +64,26 @@ execute:
   echo: false
 ---
 
+```{r initialisation}
+#| output: FALSE
+library(dplyr)
+library(scales)
+
+formatn <- function(number) {
+    format(round(as.numeric(number), 1), nsmall=0, big.mark=",")
+}
+
+formatd <- function(number, nsmall=2) {
+    format(round(number, nsmall), nsmall=nsmall)
+}
+
+formatp <- function(number) {
+    label_percent(suffix=" %")(number)
+}
+
+article_meta <- meta.file(read.csv("output/article_meta.csv"))
+```
+
 ## Introduction {#sec-introduction}
 
 Constructional contamination is a phenomenon where the superficial formal overlap between the realisations of two constructions influences the variant distribution of one of the two constructions [@pijpops_constructional_2016; @pijpops_constructional_2018]. The contaminating construction, i.e. the construction that causes the contamination, shows formal overlap with one of the (at least) two realisations of the target construction, i.e. the construction that is being contaminated. Whenever a language user encounters the overlapping form in the contaminating construction, this also inadvertently boosts the entrenchment [@schmid_entrenchment_2007] of the form in the other construction. As a result, the form that shows overlap with the contaminating construction gains a frequency advantage in the target construction, with the non-overlapping form being used less than expected. The term "constructional contamination" refers to both the cause (the boost process) and the effect (the distributional skew in the target construction) [@pijpops_constructional_2018, 273].
@@ -267,7 +287,12 @@ We requested the data from the seminal article on constructional contamination [
 
 In (15), adjective *verkeerd* modifies *iets*, whereas in (16), adverb *verkeerd* modifies verb *geïnterpreteerd*. Because of the formal overlap, *iets verkeerd* ($C$, 16) is nonetheless confused with *iets verkeerd* ($TX$, without *-s*, 15), causing contamination effects.
 
-The dataset from @pijpops_constructional_2016 collects `TODO` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables.
+```{r meta-filtering}
+n_full <- subset(article_meta, property == "dataset_full_n")[["object"]]
+n_filtered <- subset(article_meta, property == "dataset_filtered_n")[["object"]]
+```
+
+The dataset from @pijpops_constructional_2016 collects `r n_full %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables.
 
 | Variable | Possible values |
 | --- | --- |
@@ -282,14 +307,26 @@ The dataset from @pijpops_constructional_2016 collects `TODO` attestations of qu
 
 [^thank-you]: We thank Dirk Pijpops and Freek Van de Velde for making available their original dataset for reuse in this article.
 
-For this follow-up study, we aim to operationalise the frequency of $T$ and $C$, but the dataset also contains ambiguous instances that could not reliably be annotated as either construction. While this is not ideal, we made the decision to remove these instances from our analysis, since we cannot estimate what construction the speaker intended to utter. This left us with `TODO` instances.
+For this follow-up study, we aim to operationalise the frequency of $T$ and $C$, but the dataset also contains ambiguous instances that could not reliably be annotated as either construction. While this is not ideal, we made the decision to remove these instances from our analysis, since we cannot estimate what construction the speaker intended to utter. This left us with `r n_filtered %>% formatn()` instances.
 
-Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-dataset-additional-variables gives an overview of the variables we added to the dataset.
+Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-dataset-additional-variables gives an overview of the variables we added to the dataset. @tbl-adjective-counts shows the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions.
 
 | Variable | Possible values |
 | --- | --- |
 | T/C Ratio | $-\infty$ - $+\infty$ |
 | Dominance | $T$, $C$ |
 : An overview of all variables we added to the @pijpops_constructional_2016 dataset. {#tbl-dataset-additional-variables}
+
+```{r #tbl-adjective-counts}
+adjective_counts <- meta.file(read.csv("output/adjective_counts.csv"))
+adjective_counts$`Total` <- adjective_counts$`p(T)` %>% formatn()
+adjective_counts$`Partitive genitive (T)` <- adjective_counts$`Partitive genitive (T)` %>% formatn()
+adjective_counts$`Not partitive genitive (T)` <- adjective_counts$`No partitive genitive (T)` %>% formatn()
+adjective_counts$`p(T)` <- adjective_counts$`p(T)` %>% formatd(3)
+adjective_counts$`p(C)` <- adjective_counts$`p(C)` %>% formatd(3)
+adjective_counts$`p(TX)` <- adjective_counts$`p(TX)` %>% formatd(3)
+
+adjective_counts
+```
 
 ## Analysis and results

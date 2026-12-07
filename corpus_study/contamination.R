@@ -9,6 +9,11 @@ library(lme4)
 library(ggeffects)
 
 # ----
+# For use in the article
+# ----
+article <- data.frame(property = character(), value = numeric())
+
+# ----
 # Dataset loading
 # ----
 
@@ -20,6 +25,10 @@ df_full$Variety <- factor(df_full$Variety)
 df_full$Quantifier <- factor(df_full$Quantifier)
 df_full$Phrase <- factor(df_full$Phrase)
 df_full$S <- factor(df_full$S, levels = c("with -s", "without -s"))
+
+# Add full dataset length to article dataset
+article <- article %>% add_row(property = "dataset_full_n",
+                               value = df_full %>% nrow())
 
 # Load in the partitive genitive dataset (WITH ambiguity annotation)
 df_scoped <- read_tsv("data/pijpops_vandevelde_2016/datasets/dataset-structcont-nastap38.txt")
@@ -35,6 +44,10 @@ length(ambiguous_ids) # For the paper or whatever
 
 # Now, take out the ambiguous instances
 df_full <- df_full[!df_full$Id %in% ambiguous_ids, ]
+
+# Add filtered dataset length to article dataset
+article <- article %>% add_row(property = "dataset_filtered_n",
+                               value = df_full %>% nrow())
 
 # Clean up
 remove(df_ambiguous)
@@ -55,6 +68,9 @@ df$Adjective <- factor(df$Adjective)
 
 levels(df$Adjective)
 length(levels(df$Adjective))
+
+article <- article %>% add_row(property = "adjectives_count_n",
+                               value = length(levels(df$Adjective)))
 
 # Observations per adjective
 adj_counts <- df %>% count(Adjective, sort = TRUE)
@@ -112,6 +128,37 @@ ratios <- ratios %>%
 # Now, add all information to the dataframe
 df <- left_join(df, ratios, by = "Adjective")
 df <- df[df$ratio != Inf, ]
+
+# ----
+# Export adjectives list for article
+# ----
+ratios_friendly <- ratios %>% mutate(
+  total = `part-gen` + `non-part-gen`,
+  dominance = recode(dominance, "A" = "T", "B" = "C")
+)
+ratios_friendly <- ratios_friendly %>% arrange(desc(total))
+# Remove multiple columns
+ratios_friendly <- ratios_friendly %>% select(-c(a_smooth, b_smooth, ratio))
+ratios_friendly <- ratios_friendly %>% 
+  rename(`p_t` = `p_a`,
+         `p_c` = `p_b`)
+ratios_friendly <- ratios_friendly %>% 
+  relocate(`Adjective`, `total`, `part-gen`, `non-part-gen`)
+ratios_friendly <- ratios_friendly %>% 
+  rename(`Total` = `total`,
+         `Partitive genitive (T)` = `part-gen`,
+         `Not partitive genitive (C)` = `non-part-gen`,
+         `p(T)` = `p_t`,
+         `p(C)` = `p_c`,
+         `p(TX)` = `p_tx`,
+         `Dominance` = `dominance`)
+
+write.csv(ratios_friendly, "output/adjective_counts.csv", row.names = FALSE)
+write.csv(article, "output/article_meta.csv", row.names = FALSE)
+
+# ----
+# Dataset splitting
+# ---
 
 # part-gen more likely
 df_a <- df[df$p_a > df$p_b, ]
