@@ -80,8 +80,6 @@ formatd <- function(number, nsmall=2) {
 formatp <- function(number) {
     label_percent(suffix=" %")(number)
 }
-
-article_meta <- meta.file(read.csv("output/article_meta.csv"))
 ```
 
 ## Introduction {#sec-introduction}
@@ -287,12 +285,36 @@ We requested the data from the seminal article on constructional contamination [
 
 In (15), adjective *verkeerd* modifies *iets*, whereas in (16), adverb *verkeerd* modifies verb *geïnterpreteerd*. Because of the formal overlap, *iets verkeerd* ($C$, 16) is nonetheless confused with *iets verkeerd* ($TX$, without *-s*, 15), causing contamination effects.
 
-```{r meta-filtering}
-n_full <- subset(article_meta, property == "dataset_full_n")[["object"]]
-n_filtered <- subset(article_meta, property == "dataset_filtered_n")[["object"]]
+```{r loading}
+#| echo: FALSE
+#| output: FALSE
+
+library(dplyr)
+library(readr)
+library(magrittr)
+library(tidyr)
+library(lme4)
+library(ggeffects)
 ```
 
-The dataset from @pijpops_constructional_2016 collects `r n_full %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables.
+```{r data-loading}
+#| echo: FALSE
+#| output: FALSE
+
+# Load in the full dataset (without ambiguity annotation)
+df_full <- read_tsv("../corpus_study/data/pijpops_vandevelde_2016/datasets/dataset-structcont-nastap11.txt")
+df_full$Construction <- factor(df_full$Construction)
+df_full$Register <- factor(df_full$Register)
+df_full$Variety <- factor(df_full$Variety)
+df_full$Quantifier <- factor(df_full$Quantifier)
+df_full$Phrase <- factor(df_full$Phrase)
+df_full$S <- factor(df_full$S, levels = c("with -s", "without -s"))
+
+df_scoped <- read_tsv("../corpus_study/data/pijpops_vandevelde_2016/datasets/dataset-structcont-nastap38.txt")
+df_scoped$S <- factor(df_scoped$S)
+```
+
+The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables.
 
 | Variable | Possible values |
 | --- | --- |
@@ -307,7 +329,31 @@ The dataset from @pijpops_constructional_2016 collects `r n_full %>% formatn()` 
 
 [^thank-you]: We thank Dirk Pijpops and Freek Van de Velde for making available their original dataset for reuse in this article.
 
-For this follow-up study, we aim to operationalise the frequency of $T$ and $C$, but the dataset also contains ambiguous instances that could not reliably be annotated as either construction. While this is not ideal, we made the decision to remove these instances from our analysis, since we cannot estimate what construction the speaker intended to utter. This left us with `r n_filtered %>% formatn()` instances.
+```{r data-filtering}
+#| echo: FALSE
+#| output: FALSE
+
+# Filter for ambiguous attestations
+df_ambiguous <- df_scoped[df_scoped$AmbiguousResolved == "yes", ]
+
+ambiguous_ids <- df_ambiguous$Id
+
+# Now, take out the ambiguous instances
+df_full <- df_full[!df_full$Id %in% ambiguous_ids, ]
+```
+
+For this follow-up study, we aim to operationalise the frequency of $T$ and $C$, but the dataset also contains ambiguous instances that could not reliably be annotated as either construction. While this is not ideal, we made the decision to remove these instances from our analysis, since we cannot estimate what construction the speaker intended to utter. This left us with `r df_full %>% nrow() %>% formatn()` instances.
+
+```{r data-cleanup}
+#| echo: FALSE
+#| output: FALSE
+
+# Clean up
+remove(df_ambiguous)
+remove(df_scoped)
+df <- df_full
+remove(df_full)
+```
 
 Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-dataset-additional-variables gives an overview of the variables we added to the dataset. @tbl-adjective-counts shows the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of the lexemes.
 
@@ -317,16 +363,105 @@ Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p
 | Dominance | $T$, $C$ |
 : An overview of all variables we added to the @pijpops_constructional_2016 dataset. {#tbl-dataset-additional-variables}
 
-```{r #tbl-adjective-counts}
-adjective_counts <- meta.file(read.csv("output/adjective_counts.csv"))
-adjective_counts$`Total` <- adjective_counts$`p(T)` %>% formatn()
-adjective_counts$`Partitive genitive (T)` <- adjective_counts$`Partitive genitive (T)` %>% formatn()
-adjective_counts$`Not partitive genitive (T)` <- adjective_counts$`No partitive genitive (T)` %>% formatn()
-adjective_counts$`p(T)` <- adjective_counts$`p(T)` %>% formatd(3)
-adjective_counts$`p(C)` <- adjective_counts$`p(C)` %>% formatd(3)
-adjective_counts$`p(TX)` <- adjective_counts$`p(TX)` %>% formatd(3)
+```{r adjective-counts}
+#| echo: FALSE
+#| output: FALSE
 
-adjective_counts
+# Observations per adjective
+adj_counts <- df %>% count(Adjective, sort = TRUE)
+adj_counts <- adj_counts %>% rename(`adj_n` = `n`)
+
+# Attach to dataframe
+df <- left_join(df, adj_counts, by = "Adjective")
+```
+
+```{r phrase-counts}
+#| echo: FALSE
+#| output: FALSE
+
+# Observations per phrase
+phrase_counts <- df %>% count(Phrase, sort = TRUE)
+phrase_counts %>% print(n = 90)
+phrase_counts <- phrase_counts %>% rename(`phrase_n` = `n`)
+
+df <- left_join(df, phrase_counts, by = "Phrase")
+```
+
+```{r data-enrich}
+#| echo: FALSE
+#| output: FALSE
+
+# Compute frequency of part-gen and non-part-gen usage
+adj_ctx_freqs <- df %>%
+  count(Adjective, Construction, name = "count") %>%
+  complete(
+    Adjective,
+    Construction = c("non-part-gen", "part-gen"),
+    fill = list(count = 0)
+  )
+
+p_tx_df <- df %>%
+  filter(Construction == "part-gen") %>%
+  group_by(Adjective, S) %>%
+  summarise(n = n()) %>%
+  mutate(p_tx = n / sum(n)) %>%
+  ungroup() %>%
+  filter(S == "without -s") %>%
+  select(Adjective, p_tx)
+
+# Now, compute some ratios and probabilities
+ratios <- adj_ctx_freqs %>%
+  pivot_wider(names_from = Construction, values_from = count) %>%
+  mutate(
+    t_smooth = `part-gen` + 1,
+    c_smooth = `non-part-gen` + 1,
+    
+    p_t   = `t_smooth` / (`t_smooth` + `c_smooth`),
+    p_c   = `c_smooth` / (`t_smooth` + `c_smooth`)
+  )
+
+# Add p(TX)
+ratios <- left_join(ratios, p_tx_df, by = "Adjective")
+ratios <- ratios %>%
+  mutate(p_tx = replace_na(p_tx, 0))
+
+# Compute dominance
+ratios <- ratios %>%
+  mutate(dominance = ifelse(p_t * p_tx > p_c, "T", "C"))
+
+# Now, add all information to the dataframe
+df <- left_join(df, ratios, by = "Adjective")
+```
+
+```{r}
+#| label: tbl-adjective-counts
+#| tbl-cap: "An overview of the different adjectives that appear in the dataset, together with their counts in both the partitive genitive construction, non-partitive genitive constructions, the derived probabilities and the dominance of either $T$ or $C$."
+
+ratios_friendly <- ratios %>% mutate(
+  total = `part-gen` + `non-part-gen`,
+)
+ratios_friendly <- ratios_friendly %>% arrange(desc(total))
+# Remove multiple columns
+ratios_friendly <- ratios_friendly %>% select(-c(t_smooth, c_smooth))
+ratios_friendly <- ratios_friendly %>% 
+  relocate(`Adjective`, `total`, `part-gen`, `non-part-gen`)
+ratios_friendly$total <- ratios_friendly$total %>% formatn()
+ratios_friendly$`part-gen` <- ratios_friendly$`part-gen` %>% formatn()
+ratios_friendly$`non-part-gen` <- ratios_friendly$`non-part-gen` %>% formatn()
+ratios_friendly$p_t <- ratios_friendly$p_t %>% formatd()
+ratios_friendly$p_c <- ratios_friendly$p_c %>% formatd()
+ratios_friendly$p_tx <- ratios_friendly$p_tx %>% formatd()
+
+ratios_friendly <- ratios_friendly %>% 
+  rename(`Total` = `total`,
+         `Partitive genitive (T)` = `part-gen`,
+         `Not partitive genitive (C)` = `non-part-gen`,
+         `p(T)` = `p_t`,
+         `p(C)` = `p_c`,
+         `p(TX)` = `p_tx`,
+         `Dominance` = `dominance`)
+
+ratios_friendly
 ```
 
 ## Analysis and results
