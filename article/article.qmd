@@ -68,6 +68,8 @@ execute:
 #| output: FALSE
 library(dplyr)
 library(scales)
+library(broom.mixed)
+library(ggplot2)
 
 formatn <- function(number) {
     format(round(as.numeric(number), 1), nsmall=0, big.mark=",")
@@ -79,6 +81,39 @@ formatd <- function(number, nsmall=2) {
 
 formatp <- function(number) {
     label_percent(suffix=" %")(number)
+}
+
+format_num_col <- function(p_value) {
+  if (is.na(p_value)) {
+    return("")
+  }
+
+  if (p_value < 0.01) {
+    return("<0,01")
+  } else {
+    return(formatd(p_value, 4))
+  }
+}
+format_num_col <- Vectorize(format_num_col)
+
+format_table <- function(df) {
+  df <- df %>% tidy
+  
+  df$sig <- ifelse(df$p.value <= 0.05, "*", "")
+  
+  df$estimate <- df$estimate %>% formatd(2)
+  df$std.error <- df$std.error %>% formatd(2)
+  df$statistic <- df$statistic %>% formatd(2)
+  df$p.value <- df$p.value %>% format_num_col()
+  
+  df <- df %>%
+    mutate(term = if_else(effect == "ran_pars", 
+                           paste0("(", group, ")"), term))
+  df <- df %>% select(-c(effect, group))
+
+  colnames(df) <- c("Predictor", "Coefficient", "Standard Error", "Test Statistic", "P-value", " ")
+
+  return(df)
 }
 ```
 
@@ -458,9 +493,59 @@ ratios_friendly <- ratios_friendly %>%
 ratios_friendly
 ```
 
-## Analysis and results
+### Analysis and results
+
+```{r regression-analysis}
+#| echo: FALSE
+#| output: FALSE
+
+# Center variable to help convergence
+df$p_t_centred <- df$p_t - mean(df$p_t)
+
+model_mixed <- glmer(
+  S ~ p_t_centred * dominance + Variety + Register +
+    Frequencylog + (1 | Quantifier) + (1 | Adjective),
+  data = df,
+  family = "binomial",
+  control = glmerControl(optimizer = "bobyqa", optCtrl =
+                           list(maxfun = 100000))
+)
+```
 
 To analyse the relation between $p(T)$, $p(C)$ and constructional contamination statistically, we built a mixed-effects logistic regression analysis with the use of *-s* as the outcome variable, $p(T)$, *Dominance*, *Variety*, *Register* and *Frequency* as fixed effects (with $p(T)$ and *Dominance* in interaction), and *Quantifier* and *Adjective* as random effects. @tbl-regression-result shows the outcome of the regression. Our control variables, *Variety*, *Register* and *Frequency* behave as in @pijpops_constructional_2016, which is reassuring. To interpret our variables of interest, we look at @fig-regression-output. As a reminder, both the chunking- and ambiguity-based explanations, we expect $C$-dominance to lead to a decrease in contamination as $p(T)$ increases. Additionally, for $T$-dominance, the chunking-based explanation predicts a decrease in contamination as $p(T)$ increases, while the ambiguity-based explanation predicts an increase in contamination. @fig-regression-output clearly shows, for both dominance profiles, a decrease in contamination as $p(T)$ increases. Our results thus speak in favour of the chunking-based explanation of constructional contamination, because real-life contamination behaviour, at least in the partitive genitive in Dutch, mirrors the behaviour produced by the chunking-based explanation in our agent-based model.
+
+```{r}
+#| echo: FALSE
+#| label: tbl-regression-result
+#| tbl-cap: "Regresion analysis output. * indicates statistical significance"
+
+model_mixed %>% format_table()
+```
+
+```{r}
+#| echo: FALSE
+#| label: fig-regression-output
+#| fig-cap: "A visualisation of the interaction between $p(T)$ and dominance in the logistic regression. For both dominance contexts, more $p(T)$ equals a lower probability for contamination."
+
+# Generate the effect object
+eff <- ggeffect(model_mixed, terms = c("p_t_centred", "dominance"))
+
+# Convert to data frame to manipulate
+eff_df <- as.data.frame(eff)
+
+# 'x' in the data frame is the centred value. 
+# Add the original scale back: Original = Centered + Mean
+mean_p_t <- mean(df$p_t, na.rm = TRUE)
+eff_df$original_x <- eff_df$x + mean_p_t
+
+# Plot using the new column
+ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group)) +
+  geom_line() +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2, color = NA) +
+  scale_y_continuous(labels = scales::percent) + 
+  scale_x_continuous(labels = scales::percent) + 
+  labs(x = "p(T)", y = "Contamination probability", fill = "Dominance", color = "Dominance")
+```
 
 ## Conclusions & discussion
 
