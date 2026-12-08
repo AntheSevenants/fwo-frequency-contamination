@@ -1,4 +1,4 @@
-from typing import List, Union
+from typing import List, Tuple, Union
 
 import export.cache
 import export.files
@@ -24,6 +24,7 @@ def prerender_profile_graphs(
     legend_style_labels_override: List[str] | None = None,
     legend_colours_override: List[str] | None = None,
     legend_styles_override: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
     exporting: bool = False,
 ) -> None:
     if selected_run is not None and aggregate_parameter is not None:
@@ -98,6 +99,7 @@ def prerender_profile_graphs(
             legend_style_labels=legend_style_labels_override,
             legend_colours=legend_colours_override,
             legend_styles=legend_styles_override,
+            legend_bboxes=legend_bboxes,
         )
 
         # Save the files to disk!

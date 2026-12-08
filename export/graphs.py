@@ -388,6 +388,7 @@ def generate_graphs(
     legend_style_labels: List[str] | None = None,
     legend_colours: List[str] | None = None,
     legend_styles: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
 ) -> Dict[str, matplotlib.figure.Figure]:
     """Generate the specified graphs depending on the given sweep
 
@@ -406,6 +407,7 @@ def generate_graphs(
         legend_style_labels (List[str], optional): Set the legend style labels when aggregating. Defaults to None.
         legend_colours (List[str], optional): Set the legend colours when aggregating. Defaults to None.
         legend_styles (List[str], optional): Set the legend line styles when aggregating. Defaults to None.
+        legend_bboxes (List[Tuple[float, float]], optional): Set the bboxes when multiple legends are rendered. Defaults to None.
 
     Raises:
         ValueError: Raised if a supplied graph name does not have an associated graph
@@ -498,6 +500,7 @@ def generate_graphs(
         legend_style_labels=legend_style_labels,
         legend_colours=legend_colours,
         legend_styles=legend_styles,
+        legend_bboxes=legend_bboxes,
     )
 
 
@@ -540,6 +543,7 @@ def generate_graphs_inner(
     legend_style_labels: List[str] | None = None,
     legend_colours: List[str] | None = None,
     legend_styles: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
 ) -> Dict[str, matplotlib.figure.Figure]:
 
     # Now, we can build the desired graphs and save them
@@ -548,6 +552,11 @@ def generate_graphs_inner(
     # Scale steps by scale factor
     selected_step = scale_step(selected_step, scale_factor)
     max_step = scale_step(max_step, scale_factor)
+
+    # Check if bboxes are valid
+    if legend_bboxes is not None:
+        if len(legend_bboxes) != 2:
+            raise ValueError("When bboxes are supplied, there should be exactly two")
 
     # We go over all requested graphs and generate them
     for graph_name in graphs:
@@ -590,6 +599,7 @@ def generate_graphs_inner(
                         legend_style_labels=legend_style_labels,
                         legend_colours=legend_colours,
                         legend_styles=legend_styles,
+                        legend_bboxes=legend_bboxes,
                     )
                     inner_functions.append(graph_function)
 
@@ -618,6 +628,7 @@ def generate_graphs_inner(
                 legend_style_labels=legend_style_labels,
                 legend_colours=legend_colours,
                 legend_styles=legend_styles,
+                legend_bboxes=legend_bboxes,
             )(ax=None)
 
         graphs_output[graph_name] = figure
@@ -642,6 +653,7 @@ def generate_inner_lambda(
     legend_style_labels: List[str] | None = None,
     legend_colours: List[str] | None = None,
     legend_styles: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
 ) -> Callable:
     """Generate the function which builds the graph specified by the graph name
 
@@ -659,6 +671,7 @@ def generate_inner_lambda(
         legend_style_labels (List[str], optional): Set the legend style labels when aggregating. Defaults to None.
         legend_colours (List[str], optional): Set the legend colours when aggregating. Defaults to None.
         legend_styles (List[str], optional): Set the legend line styles when aggregating. Defaults to None.
+        legend_bboxes (List[Tuple[float, float]], optional): Set the bboxes when multiple legends are rendered. Defaults to None.
 
     Raises:
         TypeError: Raised if the graph name is associated with a mosaic function
@@ -798,6 +811,7 @@ def generate_inner_lambda(
             kwargs["legend_style_labels"] = legend_style_labels
             kwargs["legend_colours"] = legend_colours
             kwargs["legend_styles"] = legend_styles
+            kwargs["legend_bboxes"] = legend_bboxes
 
         kwargs["attributes"] = config.data_columns
 

@@ -402,6 +402,7 @@ def plot_value(
     legend_style_labels: List[str] | None = None,
     legend_colours: List[str] | None = None,
     legend_styles: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
     x_label: str | None = None,
     y_label: str | None = None,
     disable_title: bool = False,
@@ -428,6 +429,7 @@ def plot_value(
         legend_style_labels (List[str], optional): Thestyle  labels for the legend. Defaults to None.
         legend_colours (List[str], optional): The colours for the legend. Defaults to None.
         legend_styles (List[str], optional): The line styles for the legend. Defaults to None.
+        legend_bboxes (List[Tuple[float, float]], optional): Set the bboxes when multiple legends are rendered. Defaults to None.
         x_label (str, optional): The label for the X axis. Defaults to None.
         y_label (str, optional): The label for the Y axis. Defaults to None.
         disable_title (bool, optional): Whether to show a title for this graph. Defaults to False.
@@ -545,12 +547,26 @@ def plot_value(
             if legend_colour_labels is None or legend_style_labels is None:
                 raise ValueError("Legend colour and style labels cannot be None")
 
-            legend = ax.legend(
-                colour_lines + style_lines,
-                legend_colour_labels + legend_style_labels,
-                title="",
-                loc="best",
-                ncols=2,
+            if legend_bboxes is None:
+                legend_bboxes = [(1.0, 1.0), (1.0, 1.0)]
+                print(
+                    "Warning: no bboxes supplied even though two legends will be made. Your legends will overlap!"
+                )
+
+            leg1 = ax.legend(
+                colour_lines,
+                legend_colour_labels,
+                title=legend_titles[0],
+                loc="upper right",
+                bbox_to_anchor=legend_bboxes[0],
+            )
+            ax.add_artist(leg1)
+            leg2 = ax.legend(
+                style_lines,
+                legend_style_labels,
+                title=legend_titles[1],
+                loc="upper right",
+                bbox_to_anchor=legend_bboxes[1],
             )
         else:
             raise ValueError("Legend titles count cannot exceed 2")
@@ -581,6 +597,7 @@ def plot_ratio(
     legend_style_labels: List[str] | None = None,
     legend_colours: List[str] | None = None,
     legend_styles: List[str] | None = None,
+    legend_bboxes: List[Tuple[float, float]] | None = None,
     x_label: str | None = None,
     y_label: str | None = None,
     y_axis_percentage: bool = False,
@@ -609,6 +626,7 @@ def plot_ratio(
         legend_style_labels (List[str], optional): Thestyle  labels for the legend. Defaults to None.
         legend_colours (List[str], optional): The colours for the legend. Defaults to None.
         legend_styles (List[str], optional): The line styles for the legend. Defaults to None.
+        legend_bboxes (List[Tuple[float, float]], optional): Set the bboxes when multiple legends are rendered. Defaults to None.
         x_label (str, optional): The label for the X axis. Defaults to None.
         y_label (str, optional): The label for the Y axis. Defaults to None.
         y_axis_percentage (bool): Whether the y axis should be formatted as a percentage. Defaults to False.
@@ -765,12 +783,26 @@ def plot_ratio(
             if legend_colour_labels is None or legend_style_labels is None:
                 raise ValueError("Legend colour and style labels cannot be None")
 
-            legend = ax.legend(
-                colour_lines + style_lines,
-                legend_colour_labels + legend_style_labels,
-                title="",
-                loc="best",
-                ncols=2,
+            if legend_bboxes is None:
+                legend_bboxes = [(1.0, 1.0), (1.0, 1.0)]
+                print(
+                    "Warning: no bboxes supplied even though two legends will be made. Your legends will overlap!"
+                )
+
+            leg1 = ax.legend(
+                colour_lines,
+                legend_colour_labels,
+                title=legend_titles[0],
+                loc="upper right",
+                bbox_to_anchor=legend_bboxes[0],
+            )
+            ax.add_artist(leg1)
+            leg2 = ax.legend(
+                style_lines,
+                legend_style_labels,
+                title=legend_titles[1],
+                loc="upper right",
+                bbox_to_anchor=legend_bboxes[1],
             )
         else:
             raise ValueError("Legend titles count cannot exceed 2")

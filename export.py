@@ -108,6 +108,12 @@ parser.add_argument(
     default=None,
 )
 parser.add_argument(
+    "--legend_bboxes",
+    nargs="+",
+    help="Set the bounding boxes for each of the legends. Only applies when both colour and style are supplied.",
+    default=None,
+)
+parser.add_argument(
     "export_dir", type=str, help="Directory where figures will be stored"
 )
 parser.add_argument(
@@ -242,6 +248,23 @@ if aggregate is None and aggregate_diy is False:
 else:
     GRAPHS = export.graphs.get_aggregate_graph_names(export.graphs.GraphContext.EXPORT)
 
+# Convert bounding boxes
+legend_bboxes = None
+if args.legend_bboxes is not None:
+    for bbox in args.legend_bboxes:
+        numbers = bbox.split(",")
+        numbers = [float(number) for number in numbers]
+
+        if len(numbers) != 2:
+            raise ValueError("Every bbox should have a length of exactly 2")
+
+        if any(x < 0 or x > 1 for x in numbers):
+            raise ValueError("Bbox values should be between 0 and 1")
+
+        if legend_bboxes is None:
+            legend_bboxes = []
+        legend_bboxes.append((numbers[0], numbers[1]))
+
 export.render.prerender_profile_graphs(
     args.export_dir,
     args.sweeps_dir,
@@ -262,4 +285,5 @@ export.render.prerender_profile_graphs(
     legend_style_labels_override=args.legend_style_labels,
     legend_colours_override=args.legend_colours,
     legend_styles_override=args.legend_styles,
+    legend_bboxes=legend_bboxes,
 )
