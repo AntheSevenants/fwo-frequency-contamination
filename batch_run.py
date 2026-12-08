@@ -39,7 +39,7 @@ parser.add_argument(
 args = parser.parse_args()
 
 sweep_info = batch.sweep_info.SweepInfo(
-    num_steps=args.num_steps, datacollector_step_ratio=0.01
+    num_steps=args.num_steps, datacollector_step_ratio=0.005
 )
 
 SWEEPS_DIR = "sweeps/"
