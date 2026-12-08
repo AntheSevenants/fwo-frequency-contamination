@@ -267,7 +267,7 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
         common_args=["x_scale_factor", "min_data", "max_data"],
         model_reporter=True,
         reporter_type=model.reporters.model.ReporterType.AS_IS,
-        aggregate_extension=True,
+        aggregate_extension=False,
         interactive_args=["step"],
     ),
     "prediction_probs": GraphConfig(
@@ -277,16 +277,20 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
         reporter_type=model.reporters.model.ReporterType.AS_IS,
         # agent_types=[model.enums.Group.GROUP_A, model.enums.Group.GROUP_B],
         common_args=["x_scale_factor", "min_data", "max_data"],
-        aggregate_extension=True,
+        aggregate_extension=False,
         interactive_args=["step"],
     ),
     "contamination_mosaic": MosaicConfig(
         layout=[
             ["contamination", "entropy"],
-            ["boost_loss", "prediction_probs"],
         ],
         aggregate_extension=True,
-        size=(12, 12),
+        size=(12, 6),
+    ),
+    "interpretation_mosaic": MosaicConfig(
+        layout=[["boost_loss", "prediction_probs"]],
+        aggregate_extension=False,
+        size=(12, 6),
     ),
     "communicative_confusion": GraphConfig(
         context=GraphContext.ANY,
