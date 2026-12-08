@@ -125,7 +125,8 @@ class Tracker:
 
     @property
     def __prediction_probs__(self) -> np.ndarray:
-        return np.array([self.__a_cont_prod_prob__, self.__b_prob__])
+        probs = np.array([self.__a_cont_prod_prob__, self.__b_prob__])
+        return probs / probs.sum()
 
     def compute_ratio(self, numerator: int | float, denominator: int | float):
         if denominator == 0 or denominator == 0.0:
