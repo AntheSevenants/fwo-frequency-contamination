@@ -250,11 +250,15 @@ Due to the probabilistic nature of the simulation, we tested every unique combin
 
 The beliefs system for the misinterpretation-based model is more intricate, since in the misinterpretation-based model, agents do not store chunks. Rather, agents are sensitive to the probability of both $T$ and $C$, and separately to the probability of $TX$ and $TY$. The initial sensitivity to $T$ and $C$ is taken from parameter $\alpha$, but can change over time. Here as well, the initial distribution between $TX$ and $TY$ is regulated by parameter $\omega$. If $\alpha$ is set to $0.2$, and $\omega$ to $0.7$, the initial beliefs system would correspond to the one shown in @tbl-agent-memory-ambiguity.
 
-| Construction $T$ || Construction $C$ |
-| --- | --- | --- |
-| 0.2 | 0.8 ||
-| Construction $TX$ | Construction $TY$ | ^^ |
-| 0.7 | 0.3 | 1 |
++--------------------------------------+------------------------+
+| Construction $T$                     | Construction $C$       |
++:====================================:+:======================:+
+| 0.2                                  | 0.8                    |
++------------------+-------------------+                        |
+| Construction $TX$| Construction $TY$ |                        |
++------------------+-------------------+------------------------+
+| 0.7              | 0.3               | 1                      |
++------------------+-------------------+------------------------+
 : An example of the encoding of the probability of constructions $T$ and $C$, and $TX$ and $TY$ in the misinterpretation-based model. {#tbl-agent-memory-ambiguity}
 
 The language game played by speaker and hearer also differs from the one in the chunking-based model. First, the speaker still has to decide whether to utter construction $T$ or $C$, a choice which remains regulated by parameter $\alpha$. If $T$ was chosen, the speaker further chooses between $TX$ and $TY$ based on the stored probabilities. If $C$ was chosen, no such choice is made.
