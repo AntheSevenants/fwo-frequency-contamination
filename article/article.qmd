@@ -314,11 +314,6 @@ In specific contexts, however, even though $p(T) \cdot p(TX) > p(C)$ or $p(T) \c
 
 ![Evolution of the median probabilities of interpreting an ambiguous construction as either $TX$ or $C$. Median across all agents in a random simulation unexpectedly leading to constructional contamination. Parameters $T = 0.8$, $\omega = 0.2$, $\epsilon_{TX} = 0.1, \epsilon_{C} = 0.8$.](figures/fig-ambiguity-unclear-single-prediction_probs.png){#fig-ambiguity-unclear-predictor-probs}
 
-- Resultaten.
-- De ‘boost’ weegt harder door dan het ‘verlies’ wanneer het lexeem in kwestie frequenter is in TX dan in C. Het ‘verlies’ weegt harder door dan de ‘boost’ wanneer het lexeem in kwestie frequenter is in C dan in TX. Dat leidt tot de volgende voorspellingen
-    - Bij lexemen waar TX frequenter is dan C verwachten we sterkere constructionele contaminatie dan bij lexemen waar C frequenter is dan TX
-    - In Nederland verwachten we minder constructionele contaminatie dan in België omdat TX daar zo onbekend is (bij de partitieve genitief)[DP2.1]
-
 ## Corpus study
 
 Through our implementations of the chunking-based and the misinterpretation-based explanations of constructional contamination, we know that both theories predict different outcomes in different scenarios. The chunking-based explanation always predicts contamination, regardless of the relative frequencies of $TX$ and $C$. The misinterpretation-based explanation predicts either ambiguity avoidance or constructional contamination, depending on the relative frequencies of $TX$ and $C$, and, in rare cases, how often they occur in ambiguous contexts. In order to assess the plausibility of each of these explanations, we investigate to what extent the predictions of both explanations are borne out in a corpus study.
