@@ -1297,8 +1297,9 @@ def plot_confusion(
     ax.set_xticks(range(_n))
     ax.set_yticks(range(_n))
 
-    ax.set_xticklabels(["A/", "AC", "B/", "BC"])
-    ax.set_yticklabels(["A/", "AC", "B/", "BC"])
+    tick_labels = ["TY", "TX", "C", "C??"][:_n]
+    ax.set_xticklabels(tick_labels)
+    ax.set_yticklabels(tick_labels)
 
     if x_label is not None:
         ax.set_xlabel(x_label)
