@@ -410,7 +410,7 @@ df <- df_full
 remove(df_full)
 ```
 
-Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-adjective-counts shows the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of the lexemes.
+Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the ambiguity-based explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "A-dominant" and "B-dominant". @tbl-adjective-counts shows, for the top 10 adjectives by frequency, the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of all lexemes.
 
 ```{r adjective-counts}
 #| echo: FALSE
@@ -484,7 +484,7 @@ df <- left_join(df, ratios, by = "Adjective")
 
 ```{r}
 #| label: tbl-adjective-counts
-#| tbl-cap: "An overview of the different adjectives that appear in the dataset, together with their counts in both the partitive genitive construction, non-partitive genitive constructions, the derived probabilities and the dominance of either $T$ or $C$."
+#| tbl-cap: "An overview of the top 10 adjectives (by frequency) that appear in the dataset, together with their counts in both the partitive genitive construction, non-partitive genitive constructions, the derived probabilities and the dominance of either $T$ or $C$."
 
 ratios_friendly <- ratios %>% mutate(
   total = `part-gen` + `non-part-gen`,
@@ -510,7 +510,7 @@ ratios_friendly <- ratios_friendly %>%
          `p(TX)` = `p_tx`,
          `Dominance` = `dominance`)
 
-ratios_friendly
+ratios_friendly %>% slice_head(n = 10)
 ```
 
 ### Analysis and results
