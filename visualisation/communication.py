@@ -32,5 +32,6 @@ def plot_confusion(
         title=f"Confusion matrix across agents",
         x_label="Perceived",
         y_label="Intended",
+        n=3,
         **kwargs,
     )

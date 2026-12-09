@@ -129,6 +129,9 @@ def plot_predictor_probs(
         data,
         attributes,
         title="Predictor probabilities across agents",
-        legend_colour_labels=["A CONT PROD PROB", "B PROB"],
+        legend_colour_labels=[
+            "$p(TX \\mid \\text{ambiguous form})$",
+            "$p(C \\mid \\text{ambiguous form})$",
+        ],
         **kwargs,
     )
