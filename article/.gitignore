@@ -3,6 +3,16 @@
 *.docx
 *.pdf
 *.tex
+!template.tex
+*.aux
+*.bbl
+*.bcf
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+*.blg
 
 figures/
 
