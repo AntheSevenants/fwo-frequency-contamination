@@ -3,6 +3,7 @@
 % Language setting
 % Replace `english' with e.g. `spanish' to change the document language
 \usepackage[english]{babel}
+\usepackage[T1]{fontenc}
 
 % Set page size and margins
 % Replace `letterpaper' with `a4paper' for UK/EU standard size
@@ -35,14 +36,23 @@
 \usepackage{endnotes}
 \usepackage{titlesec}
 \usepackage{url}
-\usepackage{tikz}
-\usetikzlibrary{positioning,calc,matrix,decorations.pathreplacing}
-
-% Tikz fun
-\newdimen\speakerwidth
-\newdimen\hearerwidth
 
 \def\tightlist{}
+
+% idk why this is suddenly necessary
+\newcommand{\lt}{\ensuremath <}
+\newcommand{\gt}{\ensuremath >}
+
+% For the peer review
+\newbool{anonymous}
+% Change \boolfalse to \booltrue for XXXXX blanking
+\booltrue{anonymous}
+
+\ifbool{anonymous}{
+    \newcommand{\repoLink}{TODO}
+}{
+    \newcommand{\repoLink}{https://github.com/AntheSevenants/fwo-frequency-contamination}
+}
 
 % Quarto bs
 \usepackage{longtable}
