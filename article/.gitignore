@@ -4,6 +4,7 @@
 *.pdf
 *.tex
 !template.tex
+!snippets/*.tex
 *.aux
 *.bbl
 *.bcf
