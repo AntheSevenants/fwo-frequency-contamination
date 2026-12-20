@@ -6,7 +6,10 @@ library(readr)
 library(magrittr)
 library(tidyr)
 library(lme4)
+library(effects)
 library(ggeffects)
+library(scales)
+library(ggplot2)
 
 # ----
 # For use in the article
@@ -180,6 +183,71 @@ model_mixed <- glmer(
   control = glmerControl(optimizer = "bobyqa", optCtrl =
                            list(maxfun = 100000))
 )
+
+tidy(model_mixed)
+
+# Generate the effect object
+eff <- ggeffect(model_mixed, terms = c("p_a_centr", "dominance"))
+
+# Convert to data frame to manipulate
+eff_df <- as.data.frame(eff)
+
+# 'x' in the data frame is the centered value. 
+# Add the original scale back: Original = Centered + Mean
+mean_p_a <- mean(df$p_a, na.rm = TRUE)
+eff_df$original_x <- eff_df$x + mean_p_a
+
+# Plot using the new column
+ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group)) +
+  geom_line() +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2, color = NA) +
+  scale_y_continuous(labels = scales::percent) + 
+  scale_x_continuous(labels = scales::percent) + 
+  labs(x = "p(T)", y = "Contamination probability", fill = "Dominance", color = "Dominance")
+
+
+
+formatd <- function(number, nsmall=2) {
+  ifelse(is.na(number), 
+         "", 
+         format(round(number, nsmall), nsmall=nsmall))
+}
+
+format_num_col <- function(p_value) {
+    if (is.na(p_value)) {
+      return("")
+    }
+  
+  if (p_value < 0.01) {
+    return("<0,01")
+  } else {
+    return(formatd(p_value, 4))
+  }
+}
+format_num_col <- Vectorize(format_num_col)
+
+format_table <- function(df) {
+  df <- df %>% tidy
+  
+  df$sig <- ifelse(is.na(df$p.value), "", ifelse(df$p.value <= 0.05, "*", ""))
+  
+  df$estimate <- df$estimate %>% formatd(2)
+  df$std.error <- df$std.error %>% formatd(2)
+  df$statistic <- df$statistic %>% formatd(2)
+  df$p.value <- df$p.value %>% format_num_col()
+  
+  df <- df %>%
+    mutate(term = if_else(effect == "ran_pars", 
+                           paste0("(", group, ")"), term))
+  df <- df %>% select(-c(effect, group))
+  
+  colnames(df) <- c("predictor", "coëfficiënt", "standaardfout", "teststatistiek", "p-waarde", " ")
+  
+  return(df)
+}
+
+
+format_table(model_mixed)
 
 model_mixed %>% ggeffect(c("p_a_centr", "dominance")) %>% plot()
 summary(model_mixed, correlation = F)
