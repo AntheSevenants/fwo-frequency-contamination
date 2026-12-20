@@ -1236,6 +1236,7 @@ def plot_confusion(
     title: Optional[str] = None,
     disable_title: bool = False,
     max_step: int | float | None = None,
+    no_fracs: bool = True,
 ) -> Tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]:
     """Plot a bar chart with values from a model run
 
@@ -1248,7 +1249,7 @@ def plot_confusion(
         x_label (Optional[str], optional): The label for the X axis. Defaults to None.
         y_label (Optional[str], optional): The label for the Y axis. Defaults to None.
         title (Optional[str], optional): The title for the graph. Defaults to None.
-        disable_title (bool, optional): Whether to show a title for this graph. Defaults to False.
+        no_fracs (bool, optional): Whether to round any counts. Defaults to True.
 
     Returns:
         Tuple[matplotlib.figure.Figure, matplotlib.axes.Axes]: The finished graph
@@ -1292,7 +1293,8 @@ def plot_confusion(
             color = "white" if normalized_confusion_matrix[i, j] < 0.5 else "black"
 
             # x is the column index, y is the row index
-            ax.text(j, i, f"{count}", ha="center", va="center", color=color)
+            count_display = f"{count}" if not no_fracs else f"{int(count)}"
+            ax.text(j, i, count_display, ha="center", va="center", color=color)
 
     ax.set_xticks(range(_n))
     ax.set_yticks(range(_n))
