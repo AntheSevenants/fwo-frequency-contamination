@@ -59,7 +59,7 @@ number-sections: true
 csl: chicago-author-date.csl
 df-print: kable
 abstract: |
-  TODO
+  Constructional contamination describes how superficial formal overlap between a contaminating and a target construction influences the variant distribution of the target construction. While the phenomenon is well-documented, its explanation is not. We evaluate two competing explanations: (1) a chunking-driven explanation, currently based on verbal speculation only, stipulates that contamination arises out of unanalysed multi-word chunks (2) a misinterpretation-driven explanation, our own proposition, explains contamination through the misinterpretation of ambiguous instances of the contaminating construction. We implement both explanations in agent-based simulations to validate them in silico and derive empirical predictions. Our simulations predict that the two mechanisms yield different correlations between the relative frequencies of the contaminating and target constructions and the strength of the contamination effect. We test these predictions using a corpus study of the Dutch partitive genitive; our mixed-effects logistic regression analysis shows that the empirical data align with the chunking-driven model, as the contamination effect decreases as the target construction becomes more frequent. Our study shows that using simulations and corpora together makes it possible to both formulate and test precise hypotheses, allowing us to move from mere hypothesis generation to hypothesis testing.
 execute:
   echo: false
 ---
