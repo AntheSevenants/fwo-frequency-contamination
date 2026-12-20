@@ -171,7 +171,9 @@ With these formal definitions, we turn to the possible explanations for construc
 
 We propose an alternative explanation. In ambiguous sentences such as (TODO), i.e. sentences where the comprehender cannot reliably distinguish between two constructions, the comprehender will occasionally misinterpret adverbial instances of *iets verkeerd* 'something wrong(ly)' as partitive genitives. These misinterpretations would then boost the entrenchment of the *-s*-less partitive genitive *iets verkeerd* 'something wrong'. In essence, instances of *iets verkeerd* that were intended as adverbial would be leaking into the partitive genitive. Put more generally, instances intended as $C$ are sometimes understood as $TX$, which boosts the frequency of $TX$ within $T$ and causes constructional contamination. This explanation would do away with the assumption that there needs to be unanalysed chunks that are shared between the contaminating and target constructions.
 
-0. TODO een voorkomen uit de dataset van iets verkeerd dat duidelijk ambigu is en wij dus voor de analyse uit de dataset gehaald hebben.
+0. In die periode kon Meeuws niets goed doen.  
+   In that period, Meeuws could not do anything right. (partitive genitive interpretation)  
+   In that period, Meeuws could not do anything properly. (adverbial interpretation)
 
 An important counterargument to this explanation, however, is that ambiguous instances of *iets verkeerd* 'something wrong(ly)', intended as partitive genitives without *-s*, could also be misinterpreted as adverbial instances. In other words, just like adverbial instances of *iets verkeerd* could be leaking into the partitive genitive, partitive genitive instances of *iets verkeerd*, without *-s*, could be leaking out of the partitive genitive into the adverbial construction (cf. *input frequency hypothesis, TODO Labov & Isabeau). Put in general terms, instances of $TX$ (intended) can be mistaken for $C$ (understood) just the same, correcting for the boost assumed to help $TX$. In order for the misinterpretation-driven explanation to work, the boost to $TX$ needs to outweigh the loss to $TX$.
 
