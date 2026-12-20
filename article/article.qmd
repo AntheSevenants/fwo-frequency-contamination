@@ -151,23 +151,6 @@ In addition to the partitive genitive, constructional contamination has also bee
 
 Examples (3) and (4) show the possible word variation between PART + AUX and AUX + PART in verbal clusters. In a predictative copular construction, the same word variation is not possible, with only ADJ + COP being grammatical. Certain participles can also function as adjectives, in which case only the ADJ + COP word order is possible. Because of the formal overlap with the PART + AUX construction, however, @pijpops_constructional_2018 [288] found that whenever a participle is often used as an adjective, the probability of the PART + AUX construction goes up, and we thus see constructional contamination.
 
-Another example also pertains to word order variation in Dutch verbal clusters. @delaby_constructional_2026 show two different constructions in Dutch that use the verb *krijgen* 'to receive'. The receptive construction with *krijgen* (examples 7 and 8) encodes a transfer meaning, while the resultative construction (examples 9 and 10) denotes the result of an action on an object [@delaby_constructional_2026, 2]. The receptive construction allows the same word order variation we saw earlier, while the resultative construction only supports the PART + AUX word order [after @delaby_constructional_2026, 2,4]:
-
-7. PART + AUX: dat we een cadeautje overhandigd kregen  
-   that we a present handed got  
-   that we were handed a present
-8. AUX + PART: dat we een cadeautje kregen overhandigd  
-   that we a present got handed  
-   that we were handed a present
-9. PART + AUX: dat we de auto gestart kregen  
-    that we the car started got  
-    that we got the car started
-10. AUX + PART: (?) dat we de auto kregen gestart  
-    that we the car got started  
-    that we got the car started
-
-@delaby_constructional_2026 found a skew towards the PART + AUX order for verbs that are common to the resultative construction, which is again evidence for constructional contamination.
-
 Our final example comes from English. @hilpert_case_2022 looked at the placement of adverbs in English. The authors discuss the placement of adverbs in passive sentences, where adverbs can appear either in front of or behind the participle (examples 11-12). In a noun phrase, however, adverbs can only appear in initial position (examples 13-14) [after @hilpert_case_2022, 284]. Combinations of adverbs and participles that frequently occur as adverb-initial sequences in noun phrases are also more likely to appear as adverb-initial in passive sentences. Here as well, there is contamination from one context to another, in this case from the noun phrase to passive sentences.
 
 11. Stainless steels are extensively used in petrochemical plants.
