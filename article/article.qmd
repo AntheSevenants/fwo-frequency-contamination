@@ -123,14 +123,14 @@ format_table <- function(df) {
 
 Constructional contamination is a phenomenon where the superficial formal overlap between the realisations of two constructions influences the variant distribution of one of the two constructions [@pijpops_constructional_2016; @pijpops_constructional_2018]. The contaminating construction, i.e. the construction that causes the contamination, shows formal overlap with one of the (at least) two realisations of the target construction, i.e. the construction that is being contaminated. Whenever a language user encounters the overlapping form in the contaminating construction, this also inadvertently boosts the entrenchment [@schmid_entrenchment_2007] of the form in the other construction. As a result, the form that shows overlap with the contaminating construction gains a frequency advantage in the target construction, with the non-overlapping form being used less than expected. The term "constructional contamination" refers to both the cause (the boost process) and the effect (the distributional skew in the target construction) [@pijpops_constructional_2018, 273].
 
-To illustrate constructional contamination, we first discuss the case study from the seminal article by @pijpops_constructional_2016. In this article, @pijpops_constructional_2016 discuss how for two constructions, the partitive genitive (1) and adverb (2) in Dutch, there is superficial overlap between one of the realisations [after @pijpops_constructional_2016, 544-545]:
+To illustrate constructional contamination, we first discuss the case study from the seminal article by @pijpops_constructional_2016. In this article, @pijpops_constructional_2016 discuss how for two constructions, the partitive genitive (1) and the adverbial construction (2) in Dutch, there is superficial overlap between one of the realisations [after @pijpops_constructional_2016, 544-545]:
 
 1. *iets verkeerd(s)* gegeten  
     [something wrong] [eaten]  
 2. *iets verkeerd* geïnterpreteerd  
     [something] [wrongly interpreted]
 
-In (1), the partitive genitive, the adjective *verkeerd* 'wrong' modifies the indefinite pronoun *iets* 'something'. In Dutch, the partitive genitive has two realisations: one with *-s*, and one without *-s*.[^standaardtalig-karakter] Because of this, there is overlap between the realisation of the partitive genitive without *-s*, and the adverbal use of an adjective like *verkeerd* 'wrongly', which is always used without *-s*. Note that in (2), *verkeerd* modifies the participle *geïnterpreteerd*, with *iets* serving as the object on its own. Despite the fact that the sequence *iets verkeerd* crosses construction boundaries in (2), @pijpops_constructional_2016 found that the occurrence of *iets verkeerd* in the adverbal construction nonetheless boosts the use of *iets verkeerd* without *-s* in the partitive genitive.
+In (1), the partitive genitive, the adjective *verkeerd* 'wrong' modifies the indefinite pronoun *iets* 'something'. In Dutch, the partitive genitive has two realisations: one with *-s*, and one without *-s*.[^standaardtalig-karakter] Because of this, there is a superficial formal overlap between the realisation of the partitive genitive without *-s*, and the adverbal use of an adjective like *verkeerd* 'wrongly', which can only grammatically appear without *-s*. Note that in (2), *verkeerd* modifies the participle *geïnterpreteerd*, with *iets* serving as the object on its own. Despite the fact that the sequence *iets verkeerd* crosses constituent boundaries in (2), @pijpops_constructional_2016 found that the occurrence of *iets verkeerd* in the adverbal construction nonetheless boosts the use of *iets verkeerd* without *-s* in the partitive genitive.
 
 [^standaardtalig-karakter]: According to *Algemene Nederlandse Spraakkunst* [@rys_ans_2024], only the variant with *-s* is standard language, with the status of the *-s*-less variant being unclear.
 
@@ -149,7 +149,7 @@ In addition to the partitive genitive, constructional contamination has also bee
     that I all day was tired  
     that I was tired all day
 
-Examples (3) and (4) show the possible word variation between PART + AUX and AUX + PART in verbal clusters. In a predictative copular construction, the same word variation is not possible, with only ADJ + COP being valid. Certain participles can also function as adjectives, in which case only the ADJ + COP word order is possible. Because of the formal overlap with the PART + AUX construction, however, @pijpops_constructional_2018 [288] found that whenever a participle is often used as an adjective, the probability of the PART + AUX construction goes up, and we thus see constructional contamination.
+Examples (3) and (4) show the possible word variation between PART + AUX and AUX + PART in verbal clusters. In a predictative copular construction, the same word variation is not possible, with only ADJ + COP being grammatical. Certain participles can also function as adjectives, in which case only the ADJ + COP word order is possible. Because of the formal overlap with the PART + AUX construction, however, @pijpops_constructional_2018 [288] found that whenever a participle is often used as an adjective, the probability of the PART + AUX construction goes up, and we thus see constructional contamination.
 
 Another example also pertains to word order variation in Dutch verbal clusters. @delaby_constructional_2026 show two different constructions in Dutch that use the verb *krijgen* 'to receive'. The receptive construction with *krijgen* (examples 7 and 8) encodes a transfer meaning, while the resultative construction (examples 9 and 10) denotes the result of an action on an object [@delaby_constructional_2026, 2]. The receptive construction allows the same word order variation we saw earlier, while the resultative construction only supports the PART + AUX word order [after @delaby_constructional_2026, 2,4]:
 
@@ -168,16 +168,15 @@ Another example also pertains to word order variation in Dutch verbal clusters. 
 
 @delaby_constructional_2026 found a skew towards the PART + AUX order for verbs that are common to the resultative construction, which is again evidence for constructional contamination.
 
-Our final example comes from English. @hilpert_case_2022 looked at the placement of adverbs in English. The authors discuss the placement of adverbs in passive sentences, where adverbs can appear either in front of or behind the participle (examples 11-12). In a noun phrase, however, adverbs can only appear in initial position (examples 13-14) [after @hilpert_case_2022, 284]:
+Our final example comes from English. @hilpert_case_2022 looked at the placement of adverbs in English. The authors discuss the placement of adverbs in passive sentences, where adverbs can appear either in front of or behind the participle (examples 11-12). In a noun phrase, however, adverbs can only appear in initial position (examples 13-14) [after @hilpert_case_2022, 284]. Combinations of adverbs and participles that frequently occur as adverb-initial sequences in noun phrases are also more likely to appear as adverb-initial in passive sentences. Here as well, there is contamination from one context to another, in this case from the noun phrase to passive sentences.
 
 11. Stainless steels are extensively used in petrochemical plants.
 12. Stainless steels are used extensively in petrochemical plants.
 13. an extensively used technique
 14. \*a used extensively technique
 
-Combinations of adverbs and participles that frequently occur as adverb-initial sequences in noun phrases are also more likely to appear as adverb-initial in passive sentences. Here as well, there is contamination from one context to another, in this case from the noun phrase to passive sentences.
-
-The several examples across both Dutch and English show that constructional contamination is a "wide-spread phenomenon" [@pijpops_constructional_2018, 296]. The mechanism behind the contamination process is less clear, however. In this article, we design an agent-based model  through which we compare two possible explanations for the constructional contamination. The predictions we draw from the agent-based model, we will then test empirically in a corpus study.
+The several examples across both Dutch and English show that constructional contamination is a "wide-spread phenomenon" [@pijpops_constructional_2018, 296].
+In this article, we propose a different mechanism to explain constructional contamination than the one put forward by @pijpops_constructional_2016. We implement both mechanisms in agent-based models in order to validate them *in silico*, as well as to derive predictions that we then test empirically in a corpus study. The results of the corpus study are then used to decide between both mechanisms.
 
 ## Explanations for constructional contamination {#sec-explanations}
 
