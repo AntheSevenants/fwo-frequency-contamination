@@ -306,7 +306,7 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
     ),
     "contamination_mosaic": MosaicConfig(
         layout=[
-            ["contamination", "entropy"],
+            ["contamination_ambiguity", "entropy"],
         ],
         aggregate_extension=True,
         size=(12, 6),
