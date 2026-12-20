@@ -435,14 +435,14 @@ adj_ctx_freqs <- df %>%
     fill = list(count = 0)
   )
 
-p_tx_df <- df %>%
-  filter(Construction == "part-gen") %>%
-  group_by(Adjective, S) %>%
-  summarise(n = n()) %>%
-  mutate(p_tx = n / sum(n)) %>%
-  ungroup() %>%
-  filter(S == "without -s") %>%
-  select(Adjective, p_tx)
+# p_tx_df <- df %>%
+#   filter(Construction == "part-gen") %>%
+#   group_by(Adjective, S) %>%
+#   summarise(n = n()) %>%
+#   mutate(p_tx = n / sum(n)) %>%
+#   ungroup() %>%
+#   filter(S == "without -s") %>%
+#   select(Adjective, p_tx)
 
 # Now, compute some ratios and probabilities
 ratios <- adj_ctx_freqs %>%
@@ -456,13 +456,13 @@ ratios <- adj_ctx_freqs %>%
   )
 
 # Add p(TX)
-ratios <- left_join(ratios, p_tx_df, by = "Adjective")
-ratios <- ratios %>%
-  mutate(p_tx = replace_na(p_tx, 0))
+# ratios <- left_join(ratios, p_tx_df, by = "Adjective")
+# ratios <- ratios %>%
+#   mutate(p_tx = replace_na(p_tx, 0))
 
 # Compute dominance
 ratios <- ratios %>%
-  mutate(dominance = ifelse(p_t * p_tx > p_c, "T", "C"))
+  mutate(dominance = ifelse(p_t > p_c, "T", "C"))
 
 # Now, add all information to the dataframe
 df <- left_join(df, ratios, by = "Adjective")
@@ -485,7 +485,7 @@ ratios_friendly$`part-gen` <- ratios_friendly$`part-gen` %>% formatn()
 ratios_friendly$`non-part-gen` <- ratios_friendly$`non-part-gen` %>% formatn()
 ratios_friendly$p_t <- ratios_friendly$p_t %>% formatd()
 ratios_friendly$p_c <- ratios_friendly$p_c %>% formatd()
-ratios_friendly$p_tx <- ratios_friendly$p_tx %>% formatd()
+# ratios_friendly$p_tx <- ratios_friendly$p_tx %>% formatd()
 
 ratios_friendly <- ratios_friendly %>% 
   rename(`Total` = `total`,
@@ -493,7 +493,7 @@ ratios_friendly <- ratios_friendly %>%
          `Not partitive genitive (C)` = `non-part-gen`,
          `p(T)` = `p_t`,
          `p(C)` = `p_c`,
-         `p(TX)` = `p_tx`,
+        #  `p(TX)` = `p_tx`,
          `Dominance` = `dominance`)
 
 ratios_friendly %>% slice_head(n = 10)
