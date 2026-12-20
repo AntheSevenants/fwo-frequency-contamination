@@ -223,12 +223,31 @@ def get_num_constructions(
 
 # These are all definitions of graphs
 graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
-    "contamination": GraphConfig(
+    "contamination_chunking": GraphConfig(
         reporter_name="contamination",
         plot_func=visualisation.contamination.plot_contamination,
         # agent_types=[model.enums.Group.GROUP_A, model.enums.Group.GROUP_B],
         common_args=["x_scale_factor", "min_data", "max_data"],
-        extra_args={"filter_dimension": 0},
+        extra_args={
+            "filter_dimension": 0,
+            "y_axis_percentage": True,
+            "x_label": "Time in the simulation",
+            "y_label": r"% entrenchment of chunk associated with $TX$ and $C$",
+        },
+        aggregate_extension=True,
+        interactive_args=["step"],
+    ),
+    "contamination_ambiguity": GraphConfig(
+        reporter_name="contamination",
+        plot_func=visualisation.contamination.plot_contamination,
+        # agent_types=[model.enums.Group.GROUP_A, model.enums.Group.GROUP_B],
+        common_args=["x_scale_factor", "min_data", "max_data"],
+        extra_args={
+            "filter_dimension": 0,
+            "y_axis_percentage": True,
+            "x_label": "Time in the simulation",
+            "y_label": r"% entrenchment of $TX$",
+        },
         aggregate_extension=True,
         interactive_args=["step"],
     ),
@@ -277,6 +296,11 @@ graph_configs: Dict[str, GraphConfig | MosaicConfig] = {
         reporter_type=model.reporters.model.ReporterType.AS_IS,
         # agent_types=[model.enums.Group.GROUP_A, model.enums.Group.GROUP_B],
         common_args=["x_scale_factor", "min_data", "max_data"],
+        extra_args={
+            "y_axis_percentage": True,
+            "x_label": "Time in the simulation",
+            "y_label": r"Perception probability",
+        },
         aggregate_extension=False,
         interactive_args=["step"],
     ),
