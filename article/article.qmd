@@ -575,7 +575,7 @@ ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group))
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2, color = NA) +
   scale_y_continuous(labels = scales::percent) + 
   scale_x_continuous(labels = scales::percent) + 
-  labs(x = "p(T)", y = "Contamination probability", fill = "Dominance", color = "Dominance")
+  labs(x = "Estimation of α", y = "Estimated probability of form without -s", fill = "Dominance", color = "Dominance")
 ```
 
 ## Conclusions and discussion
