@@ -584,8 +584,23 @@ In this article, we tested two explanations for constructional contamination, a 
 
 Our results need to be contextualised in several ways. First of all, note that both agent-based models implement extreme versions of their explanations. In the chunking-driven model, all occurrences of $C$ and $TX$ necessarily share the same chunk, making that chunk extremely dominant. Conversely, in the misinterpretation-driven model, occurrences are either fully ambiguous, or not at all, while in practice, one would expect contextual clues to hint at a specific interpretation, making them partially ambiguous. In addition, we assume here that language users either always use apply shallow parsing, or always consistently parse down to individual words. A more nuanced view might be that language users use both systems interchangeably. A future, more nuanced simulation, could include separate probabilities for each respective system. Regardless of these nuances, we opted here to implement extreme versions of the explanatory theories in order to be able to derive predictions that are as clear as possible. 
 
-In addition, our results do not necessarily translate to second-degree constructional contamination. In second-degree constructional contamination, instances $t_2$ that show resemblance with $t_1$, but not $c_1$, can nonetheless develop contamination via $t_1$ [@pijpops_constructional_2018, 275]. 
-Perhaps this specific type of contamination works in a different way, as @pijpops_constructional_2018 [288-290] suppose.
+In addition, our results do not necessarily translate to second-degree constructional contamination. In @sec-introduction, we saw that instances of the sequence adjective + copula ($c_1$, 14) show formal overlap with instances of the sequence participle + auxiliary *zijn* 'to be' ($tx_1$, 15), and therefore skew the choice between participle + auxiliary *zijn* 'to be' ($tx_1$, 15) and auxiliary *zijn* 'to be' + participle ($ty_1$, 16) towards participle + auxiliary *zijn* 'to be' ($tx_1$, 15). In the same way, the partial formal overlay between participle + auxiliary *zijn* 'to be' ($tx_1$, 15) and participle + auxiliary *hebben* 'to have' ($tx_2$, 17) skews the choice between participle + auxiliary *hebben* 'to have' ($tx_2$, 15) and auxiliary *hebben* 'to have' + participle ($ty_2$, 18) towards participle + auxiliary *hebben* 'to have' ($tx_1$, 17). In second-degree constructional contamination, there is no direct formal overlap between $c_1$ and $tx_2$, but a bridge can be made via $tx_1$, and contamination can nonetheless develop [@pijpops_constructional_2018, 275]. Perhaps this specific type of contamination works in a different way, as @pijpops_constructional_2018 [288-290] suppose.
+
+14. [$c_1$] ADJ + COP: dat ik heel de dag *vermoeid* **was**  
+    that I all day *tired* **was**  
+    that I was tired all day
+15. [$tx_1$] PART + AUX: dat ik door haar *vermoeid* **was**  
+    that I by her *tired* **was**  
+    that I was tired by her
+16. [$ty_1$] AUX + PART: dat ik door haar **was** *vermoeid*  
+    that I by her **was** *tired*  
+    that I was tired by her
+17. [$tx_2$] PART (*hebben*) + AUX: dat ik haar heel de dag **heb** *vermoeid*
+    that I her all day **have** *tired*   
+    that I tired her all day
+18. [$ty_2$] AUX + PART (*hebben*): dat ik haar heel de dag *vermoeid* **heb**
+    that I her all day *tired* **have**
+    that I tired her all day
 
 Finally, our article does not involve a third possible explanation for constructional contamination: horizontal links. @delaby_constructional_2026 found that predictors expressing the relation between $T$ and $C$ (among which collocational strength) worked best for predicting constructional contamination in constructions with *krijgen* "to receive" in Dutch. On the basis of this result, the authors propose that the activation of horizontal, i.e. non-hierarchical links between constructions could be responsible for constructional contamination. Because the exact relation between horizontal links and constructional contamination is not defined explicitly enough, however, we were unable to implement this explanation in an agent-based model.
 
