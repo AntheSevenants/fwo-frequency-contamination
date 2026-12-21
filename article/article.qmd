@@ -359,7 +359,7 @@ df_scoped <- read_tsv("../corpus_study/data/pijpops_vandevelde_2016/datasets/dat
 df_scoped$S <- factor(df_scoped$S)
 ```
 
-The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables [after @pijpops_multivariate_2018].
+The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>% formatn()` attestations of quantifier-adjective sequences, annotated for several variables. We give an overview of variables relevant for our study in @tbl-dataset-variables [after @pijpops_multivariate_2018]. Note that the [adjective]{.smallcaps} predictor not only encodes adjectives in partitive genitive constructions, but also in other uses, such as zero derivations as adverbs in adverbial constructions. When we refer to adjectives, we thus also mean other, derived uses.
 
 | Variable | Possible values |
 | --- | --- |
@@ -400,7 +400,7 @@ df <- df_full
 remove(df_full)
 ```
 
-Next, we also computed, for each lexeme, whether $p(T) \cdot p(TX) > p(C)$ or $p(T) \cdot p(TX) < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this in the misinterpretation-driven explanation. We computed $p(TX)$ by checking, for all partitive genitive occurrences of a lexeme, how often they appear without *-s*. In this way, we divided the lexemes into "T-dominant" and "C-dominant". @tbl-adjective-counts shows, for the top 10 adjectives by frequency, the different lexemes, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of all lexemes.
+Next, we also computed, for each adjective, whether $p(T) > p(C)$ or $p(T) \cdot < p(C)$. This is relevant, because the influence of $p(T)$ hinges on this ratio in the misinterpretation-driven explanation. We cannot use $p(T) \cdot p(TX)$ like in the simulations, since $p(TX)$ is correlated with our outcome variable, the omission of *-s*, and its inclusion would make our corpus analysis circular. @tbl-adjective-counts shows, for the top 10 adjectives by frequency, the different adjectives, their frequencies in the dataset and the derived probabilities for the different constructions. This information was attached to the occurrences of all adjectives.
 
 ```{r adjective-counts}
 #| echo: FALSE
