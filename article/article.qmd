@@ -512,10 +512,12 @@ ratios_friendly %>% slice_head(n = 10)
 # Center variable to help convergence
 df$p_t_centred <- df$p_t - mean(df$p_t)
 
+df_only_variation <- df[df$Construction == "part-gen",]
+
 model_mixed <- glmer(
   S ~ p_t_centred * dominance + Variety + Register +
     Frequencylog + (1 | Quantifier) + (1 | Adjective),
-  data = df,
+  data = df_only_variation,
   family = "binomial",
   control = glmerControl(optimizer = "bobyqa", optCtrl =
                            list(maxfun = 100000))
