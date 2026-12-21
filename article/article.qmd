@@ -153,10 +153,10 @@ Examples (3) and (4) show the possible word variation between PART + AUX and AUX
 
 Our final example comes from English. @hilpert_case_2022 looked at the placement of adverbs in English. The authors discuss the placement of adverbs in passive sentences, where adverbs can appear either in front of or behind the participle (examples 11-12). In a noun phrase, however, adverbs can only appear in initial position (examples 13-14) [after @hilpert_case_2022, 284]. Combinations of adverbs and participles that frequently occur as adverb-initial sequences in noun phrases are also more likely to appear as adverb-initial in passive sentences. Here as well, there is contamination from one context to another, in this case from the noun phrase to passive sentences.
 
-11. Stainless steels are extensively used in petrochemical plants.
-12. Stainless steels are used extensively in petrochemical plants.
-13. an extensively used technique
-14. \*a used extensively technique
+7. Stainless steels are extensively used in petrochemical plants.
+8. Stainless steels are used extensively in petrochemical plants.
+9. an extensively used technique
+10. \*a used extensively technique
 
 The several examples across both Dutch and English show that constructional contamination is a "wide-spread phenomenon" [@pijpops_constructional_2018, 296].
 In this article, we propose a different mechanism to explain constructional contamination than the one put forward by @pijpops_constructional_2016. We implement both mechanisms in agent-based models in order to validate them *in silico*, as well as to derive predictions that we then test empirically in a corpus study. The results of the corpus study are then used to decide between both mechanisms.
@@ -171,7 +171,7 @@ With these formal definitions, we turn to the possible explanations for construc
 
 We propose an alternative explanation. In ambiguous sentences such as (TODO), i.e. sentences where the comprehender cannot reliably distinguish between two constructions, the comprehender will occasionally misinterpret adverbial instances of *iets verkeerd* 'something wrong(ly)' as partitive genitives. These misinterpretations would then boost the entrenchment of the *-s*-less partitive genitive *iets verkeerd* 'something wrong'. In essence, instances of *iets verkeerd* that were intended as adverbial would be leaking into the partitive genitive. Put more generally, instances intended as $C$ are sometimes understood as $TX$, which boosts the frequency of $TX$ within $T$ and causes constructional contamination. This explanation would do away with the assumption that there needs to be unanalysed chunks that are shared between the contaminating and target constructions.
 
-0. In die periode kon Meeuws niets goed doen.  
+11. In die periode kon Meeuws niets goed doen.  
    In that period, Meeuws could not do anything right. (partitive genitive interpretation)  
    In that period, Meeuws could not do anything properly. (adverbial interpretation)
 
@@ -321,10 +321,10 @@ How can we use a corpus study to make claims about the validity of mechanisms te
 
 We requested the data from the seminal article on constructional contamination [@pijpops_constructional_2016][^thank-you], and we will reuse these data here to test the claims made by our agent-based models. The @pijpops_constructional_2016 dataset describes the use of *-s* in the partitive genitive in Dutch. We briefly reintroduce the examples we gave in @sec-introduction:
 
-15. *iets verkeerd(s)* gegeten  
+12. *iets verkeerd(s)* gegeten  
     [something wrong] [eaten]  
     $TX$: *iets verkeerd*, $TY$: *iets verkeerds*
-16. *iets verkeerd* geïnterpreteerd  
+13. *iets verkeerd* geïnterpreteerd  
     [something] [wrongly interpreted]  
     $C$: *iets verkeerd*
 
