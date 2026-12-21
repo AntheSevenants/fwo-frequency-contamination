@@ -369,6 +369,7 @@ The dataset from @pijpops_constructional_2016 collects `r df_full %>% nrow() %>%
 | Register | *chat*, *e-mail*, *mass newspaper*, *quality newspaper* |
 | Quantifier | *iets* 'something', *niets* 'nothing', *veel* 'a lot', *wat* 'something', *weinig* 'a little', *zoveel* 'so much' |
 | Adjective | *beter*, *leuk*, *nieuw*, *goed* ... |
+| Phrase | each unique combination of Quantifier and Adjective |
 | Frequency | Frequency of the phrase, log-transformed |
 : An overview of all variables in the @pijpops_constructional_2016 dataset. {#tbl-dataset-variables}
 
@@ -524,13 +525,11 @@ model_mixed <- glmer(
 )
 ```
 
-To analyse the relation between $p(T)$, $p(C)$ and constructional contamination statistically, we built a mixed-effects logistic regression analysis, with the use of *-s* as the response variable. [p(t)]{.smallcaps}[^centring], [dominance]{.smallcaps}, [variety]{.smallcaps}, [register]{.smallcaps} and [frequency]{.smallcaps} are entered as fixed effects ([p(t)]{.smallcaps} and [dominance]{.smallcaps} in interaction). There is no need to include $p(C)$ in the regression, since it is the complement of $p(T)$. We enter [quantifier]{.smallcaps} and [adjective]{.smallcaps} as random effects.
+To analyse the relation between $p(T)$, $p(C)$ and constructional contamination statistically, we built a mixed-effects logistic regression analysis, with the use of *-s* as the response variable. [p(t)]{.smallcaps}[^centring], [dominance]{.smallcaps}, [variety]{.smallcaps}, [register]{.smallcaps} and [frequency]{.smallcaps} are entered as fixed effects ([p(t)]{.smallcaps} and [dominance]{.smallcaps} in interaction). There is no need to include $p(C)$ in the regression, since it is the complement of $p(T)$. We enter [quantifier]{.smallcaps} and [adjective]{.smallcaps} as random effects. Note that we run the regression analysis only on the `r df_only_variation %>% nrow() %>% formatn()` partitive genitive constructions, since non-partitive genitive constructions do not show variation [\"envelope of variation\", @labov_sociolinguistic_1972].
 
 [^centring]: We centred the variable [P(T)]{.smallcaps} around the mean to help with convergence.
 
-@tbl-regression-result shows the outcome of the regression. Control variables [variety]{.smallcaps} and [register]{.smallcaps} behave as in @pijpops_multivariate_2018 [116], while [frequency]{.smallcaps} now shows a positive effect instead of a negative one. We suspect this is due to some variation now being explained by variable [p(t)]{.smallcaps}.
-
-To interpret the influence of [p(T)]{.smallcaps}, [dominance]{.smallcaps} and their interaction, we look at @fig-regression-output. As a reminder, for both the chunking- and misinterpretation-driven explanations, we expect $C$-dominance to lead to a decrease in contamination as $p(T)$ increases. Additionally, for $T$-dominance, the chunking-driven explanation predicts a decrease in contamination as $p(T)$ increases, while the misinterpretation-driven explanation predicts an increase in contamination. @fig-regression-output clearly shows, for both dominance profiles, a decrease in contamination as $p(T)$ increases. The interaction between [p(t)]{.smallcaps} and [dominance]{.smallcaps} does not lead to a reversal, like the misinterpretation-driven explanation predicts, and the interaction is not statistically significant.
+@tbl-regression-result shows the outcome of the regression. Control variables [variety]{.smallcaps}, [register]{.smallcaps} and [frequency]{.smallcaps} behave as in @pijpops_multivariate_2018 [116]. To interpret the influence of [p(T)]{.smallcaps}, [dominance]{.smallcaps} and their interaction, we look at @fig-regression-output. As a reminder, for both the chunking- and misinterpretation-driven explanations, we expect $C$-dominance to lead to a decrease in contamination as $\alpha$, represented by $p(T)$, increases. Additionally, for $T$-dominance, the chunking-driven explanation predicts a decrease in contamination as $\alpha$ increases, while the misinterpretation-driven explanation predicts an increase in contamination. @fig-regression-output clearly shows, for both dominance profiles, a decrease in contamination as $\alpha$ increases. The interaction between [p(t)]{.smallcaps} and [dominance]{.smallcaps} does not lead to a reversal, like the misinterpretation-driven explanation predicts, and the interaction is not statistically significant.
 
 Despite the significant interaction between [p(t)]{.smallcaps} and [dominance]{.smallcaps}, our results thus speak in favour of the chunking-driven explanation of constructional contamination, because real-life contamination behaviour, at least in the partitive genitive in Dutch, mirrors the behaviour produced by the chunking-driven agent-based model.
 
