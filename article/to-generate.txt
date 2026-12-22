@@ -1,0 +1,16 @@
+tbl-agent-memory-chunking
+tbl-chunking-parameters
+fig-chunking-contamination
+tbl-agent-memory-ambiguity
+tbl-ambiguity-parameters
+fig-ambiguity-contamination
+fig-ambiguity-unclear-contamination
+fig-possible-outcomes
+fig-ambiguity-avoidance-confusion-matrix
+fig-ambiguity-contamination-confusion-matrix
+fig-confusion-matrices
+fig-ambiguity-unclear-predictor-probs
+tbl-dataset-variables
+tbl-adjective-counts
+tbl-regression-result
+fig-regression-output
