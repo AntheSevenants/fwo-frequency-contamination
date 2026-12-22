@@ -90,7 +90,7 @@ adj_ctx_freqs <- df %>%
     fill = list(count = 0)
   )
 
-# Niet langer bruikbaar wegens circulariteit
+# Removed due to circularity
 # p_tx_df <- df %>%
 #   filter(Construction == "part-gen") %>%
 #   group_by(Adjective, S) %>%
@@ -135,49 +135,9 @@ str(df)
 # Dataset splitting
 # ---
 
-# part-gen more likely
-df_a <- df[df$p_a > df$p_b, ]
-# non-part-gen more likely
-df_b <- df[df$p_a < df$p_b, ]
-df_b$Adjective <- factor(df_b$Adjective)
-
-df_b %>% count(Adjective, sort = TRUE)
-xtabs(~ Adjective + S, data = df_b)
-
-# Oorspronkelijke model. 
-# Maar de niet-alternerende context non-part-gen zit hier ook nog in
-# Dus mogen we niet gebruiken
-model_mixed_og <- glmer(
-  S ~ p_a * dominance + Variety + Register + Frequencylog + 
-    (1 | Adjective) + (1 | Quantifier),
-  data = df,
-  family = "binomial",
-  control = glmerControl(optimizer = "bobyqa", optCtrl =
-                           list(maxfun = 100000))
-)
-
-summary(model_mixed_og)
-model_mixed_og %>% ggeffect(terms = c("p_a", "dominance")) %>% plot()
-
-# Nieuw model. Enkel de partitieve genitieven, want die alterneren.
+# Filter for only alternating contexts
 df_alternerend <- df[df$Construction == "part-gen",]
 
-df_alternerend$p_a %>% mean
-xtabs(~ dominance, data=df_alternerend)
-
-model_mixed_alternance_only_1 <- glmer(
-  S ~ p_a * dominance + Variety + Register + Frequencylog + 
-    (1 | Adjective) + (1 | Quantifier),
-  data = df_alternerend,
-  family = "binomial",
-  control = glmerControl(optimizer = "bobyqa", optCtrl =
-                           list(maxfun = 100000))
-)
-summary(model_mixed_alternance_only_1)
-model_mixed_alternance_only_1 %>% 
-  ggeffect(terms = c("p_a", "dominance")) %>% plot()
-
-# Eens proberen met louter Phrase als random effect
 model_mixed_alternance_only_2 <- glmer(
   S ~ p_a * dominance + Variety + Register + Frequencylog + (1 | Phrase),
   data = df_alternerend,
@@ -187,30 +147,4 @@ model_mixed_alternance_only_2 <- glmer(
 )
 summary(model_mixed_alternance_only_2)
 model_mixed_alternance_only_2 %>% 
-  ggeffect(terms = c("p_a", "dominance")) %>% plot()
-
-
-# Eens proberen met louter Phrase als random effect
-model_mixed_alternance_only_3 <- glmer(
-  S ~ p_a + dominance + Variety + Register + Frequencylog + (1 | Phrase),
-  data = df_alternerend,
-  family = "binomial",
-  control = glmerControl(optimizer = "bobyqa", optCtrl =
-                           list(maxfun = 100000))
-)
-summary(model_mixed_alternance_only_3)
-model_mixed_alternance_only_3 %>% 
-  ggeffect(terms = c("p_a", "dominance")) %>% plot()
-
-
-model_mixed_alternance_only_4 <- glmer(
-  S ~ p_a + dominance + Variety + Register + Frequencylog + 
-    (1 | Adjective) + (1 | Quantifier),
-  data = df_alternerend,
-  family = "binomial",
-  control = glmerControl(optimizer = "bobyqa", optCtrl =
-                           list(maxfun = 100000))
-)
-summary(model_mixed_alternance_only_4)
-model_mixed_alternance_only_4 %>% 
   ggeffect(terms = c("p_a", "dominance")) %>% plot()
