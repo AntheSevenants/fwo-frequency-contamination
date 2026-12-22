@@ -10,11 +10,8 @@ library(effects)
 library(ggeffects)
 library(scales)
 library(ggplot2)
+library(brms)
 
-# ----
-# For use in the article
-# ----
-article <- data.frame(property = character(), value = numeric())
 
 # ----
 # Dataset loading
@@ -29,9 +26,6 @@ df_full$Quantifier <- factor(df_full$Quantifier)
 df_full$Phrase <- factor(df_full$Phrase)
 df_full$S <- factor(df_full$S, levels = c("with -s", "without -s"))
 
-# Add full dataset length to article dataset
-article <- article %>% add_row(property = "dataset_full_n",
-                               value = df_full %>% nrow())
 
 # Load in the partitive genitive dataset (WITH ambiguity annotation)
 df_scoped <- read_tsv("data/pijpops_vandevelde_2016/datasets/dataset-structcont-nastap38.txt")
@@ -45,12 +39,12 @@ df_ambiguous <- df_scoped[df_scoped$AmbiguousResolved == "yes", ]
 ambiguous_ids <- df_ambiguous$Id
 length(ambiguous_ids) # For the paper or whatever
 
+# Inspect ambiguous instances
+df_ambiguous[df_ambiguous$Register != "chat",]
+
 # Now, take out the ambiguous instances
 df_full <- df_full[!df_full$Id %in% ambiguous_ids, ]
 
-# Add filtered dataset length to article dataset
-article <- article %>% add_row(property = "dataset_filtered_n",
-                               value = df_full %>% nrow())
 
 # Clean up
 remove(df_ambiguous)
@@ -71,9 +65,6 @@ df$Adjective <- factor(df$Adjective)
 
 levels(df$Adjective)
 length(levels(df$Adjective))
-
-article <- article %>% add_row(property = "adjectives_count_n",
-                               value = length(levels(df$Adjective)))
 
 # Observations per adjective
 adj_counts <- df %>% count(Adjective, sort = TRUE)
@@ -99,14 +90,15 @@ adj_ctx_freqs <- df %>%
     fill = list(count = 0)
   )
 
-p_tx_df <- df %>%
-  filter(Construction == "part-gen") %>%
-  group_by(Adjective, S) %>%
-  summarise(n = n()) %>%
-  mutate(p_tx = n / sum(n)) %>%
-  ungroup() %>%
-  filter(S == "without -s") %>%
-  select(Adjective, p_tx)
+# Niet langer bruikbaar wegens circulariteit
+# p_tx_df <- df %>%
+#   filter(Construction == "part-gen") %>%
+#   group_by(Adjective, S) %>%
+#   summarise(n = n()) %>%
+#   mutate(p_tx = n / sum(n)) %>%
+#   ungroup() %>%
+#   filter(S == "without -s") %>%
+#   select(Adjective, p_tx)
 
 # Now, compute some ratios and probabilities
 ratios <- adj_ctx_freqs %>%
@@ -119,45 +111,25 @@ ratios <- adj_ctx_freqs %>%
     p_b   = `b_smooth` / (`a_smooth` + `b_smooth`),
     ratio = log((`b_smooth`) / (`a_smooth`))
   )
-# Add p(TX)
-ratios <- left_join(ratios, p_tx_df, by = "Adjective")
-ratios <- ratios %>%
-  mutate(p_tx = replace_na(p_tx, 0))
+
+# Circulariteit
+# # Add p(TX)
+# ratios <- left_join(ratios, p_tx_df, by = "Adjective")
+# ratios <- ratios %>%
+#   mutate(p_tx = replace_na(p_tx, 0))
 
 # Compute dominance
+# CIRCULAR !!
+# ratios <- ratios %>%
+#   mutate(dominance = ifelse(p_a * p_tx > p_b, "A", "B"))
 ratios <- ratios %>%
-  mutate(dominance = ifelse(p_a * p_tx > p_b, "A", "B"))
+  mutate(dominance = ifelse(p_a > p_b, "A", "B"))
 
 # Now, add all information to the dataframe
 df <- left_join(df, ratios, by = "Adjective")
 df <- df[df$ratio != Inf, ]
 
-# ----
-# Export adjectives list for article
-# ----
-ratios_friendly <- ratios %>% mutate(
-  total = `part-gen` + `non-part-gen`,
-  dominance = recode(dominance, "A" = "T", "B" = "C")
-)
-ratios_friendly <- ratios_friendly %>% arrange(desc(total))
-# Remove multiple columns
-ratios_friendly <- ratios_friendly %>% select(-c(a_smooth, b_smooth, ratio))
-ratios_friendly <- ratios_friendly %>% 
-  rename(`p_t` = `p_a`,
-         `p_c` = `p_b`)
-ratios_friendly <- ratios_friendly %>% 
-  relocate(`Adjective`, `total`, `part-gen`, `non-part-gen`)
-ratios_friendly <- ratios_friendly %>% 
-  rename(`Total` = `total`,
-         `Partitive genitive (T)` = `part-gen`,
-         `Not partitive genitive (C)` = `non-part-gen`,
-         `p(T)` = `p_t`,
-         `p(C)` = `p_c`,
-         `p(TX)` = `p_tx`,
-         `Dominance` = `dominance`)
-
-write.csv(ratios_friendly, "output/adjective_counts.csv", row.names = FALSE)
-write.csv(article, "output/article_meta.csv", row.names = FALSE)
+str(df)
 
 # ----
 # Dataset splitting
@@ -172,82 +144,73 @@ df_b$Adjective <- factor(df_b$Adjective)
 df_b %>% count(Adjective, sort = TRUE)
 xtabs(~ Adjective + S, data = df_b)
 
-# Center variable to help convergence
-df$p_a_centr <- df$p_a - mean(df$p_a)
-
-model_mixed <- glmer(
-  S ~ p_a_centr * dominance + Variety + Register +
-    Frequencylog + (1 | Quantifier) + (1 | Adjective),
+# Oorspronkelijke model. 
+# Maar de niet-alternerende context non-part-gen zit hier ook nog in
+# Dus mogen we niet gebruiken
+model_mixed_og <- glmer(
+  S ~ p_a * dominance + Variety + Register + Frequencylog + 
+    (1 | Adjective) + (1 | Quantifier),
   data = df,
   family = "binomial",
   control = glmerControl(optimizer = "bobyqa", optCtrl =
                            list(maxfun = 100000))
 )
 
-tidy(model_mixed)
+summary(model_mixed_og)
+model_mixed_og %>% ggeffect(terms = c("p_a", "dominance")) %>% plot()
 
-# Generate the effect object
-eff <- ggeffect(model_mixed, terms = c("p_a_centr", "dominance"))
+# Nieuw model. Enkel de partitieve genitieven, want die alterneren.
+df_alternerend <- df[df$Construction == "part-gen",]
 
-# Convert to data frame to manipulate
-eff_df <- as.data.frame(eff)
+df_alternerend$p_a %>% mean
+xtabs(~ dominance, data=df_alternerend)
 
-# 'x' in the data frame is the centered value. 
-# Add the original scale back: Original = Centered + Mean
-mean_p_a <- mean(df$p_a, na.rm = TRUE)
-eff_df$original_x <- eff_df$x + mean_p_a
+model_mixed_alternance_only_1 <- glmer(
+  S ~ p_a * dominance + Variety + Register + Frequencylog + 
+    (1 | Adjective) + (1 | Quantifier),
+  data = df_alternerend,
+  family = "binomial",
+  control = glmerControl(optimizer = "bobyqa", optCtrl =
+                           list(maxfun = 100000))
+)
+summary(model_mixed_alternance_only_1)
+model_mixed_alternance_only_1 %>% 
+  ggeffect(terms = c("p_a", "dominance")) %>% plot()
 
-# Plot using the new column
-ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group)) +
-  geom_line() +
-  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2, color = NA) +
-  scale_y_continuous(labels = scales::percent) + 
-  scale_x_continuous(labels = scales::percent) + 
-  labs(x = "p(T)", y = "Contamination probability", fill = "Dominance", color = "Dominance")
-
-
-
-formatd <- function(number, nsmall=2) {
-  ifelse(is.na(number), 
-         "", 
-         format(round(number, nsmall), nsmall=nsmall))
-}
-
-format_num_col <- function(p_value) {
-    if (is.na(p_value)) {
-      return("")
-    }
-  
-  if (p_value < 0.01) {
-    return("<0,01")
-  } else {
-    return(formatd(p_value, 4))
-  }
-}
-format_num_col <- Vectorize(format_num_col)
-
-format_table <- function(df) {
-  df <- df %>% tidy
-  
-  df$sig <- ifelse(is.na(df$p.value), "", ifelse(df$p.value <= 0.05, "*", ""))
-  
-  df$estimate <- df$estimate %>% formatd(2)
-  df$std.error <- df$std.error %>% formatd(2)
-  df$statistic <- df$statistic %>% formatd(2)
-  df$p.value <- df$p.value %>% format_num_col()
-  
-  df <- df %>%
-    mutate(term = if_else(effect == "ran_pars", 
-                           paste0("(", group, ")"), term))
-  df <- df %>% select(-c(effect, group))
-  
-  colnames(df) <- c("predictor", "coëfficiënt", "standaardfout", "teststatistiek", "p-waarde", " ")
-  
-  return(df)
-}
+# Eens proberen met louter Phrase als random effect
+model_mixed_alternance_only_2 <- glmer(
+  S ~ p_a * dominance + Variety + Register + Frequencylog + (1 | Phrase),
+  data = df_alternerend,
+  family = "binomial",
+  control = glmerControl(optimizer = "bobyqa", optCtrl =
+                           list(maxfun = 100000))
+)
+summary(model_mixed_alternance_only_2)
+model_mixed_alternance_only_2 %>% 
+  ggeffect(terms = c("p_a", "dominance")) %>% plot()
 
 
-format_table(model_mixed)
+# Eens proberen met louter Phrase als random effect
+model_mixed_alternance_only_3 <- glmer(
+  S ~ p_a + dominance + Variety + Register + Frequencylog + (1 | Phrase),
+  data = df_alternerend,
+  family = "binomial",
+  control = glmerControl(optimizer = "bobyqa", optCtrl =
+                           list(maxfun = 100000))
+)
+summary(model_mixed_alternance_only_3)
+model_mixed_alternance_only_3 %>% 
+  ggeffect(terms = c("p_a", "dominance")) %>% plot()
 
-model_mixed %>% ggeffect(c("p_a_centr", "dominance")) %>% plot()
-summary(model_mixed, correlation = F)
+
+model_mixed_alternance_only_4 <- glmer(
+  S ~ p_a + dominance + Variety + Register + Frequencylog + 
+    (1 | Adjective) + (1 | Quantifier),
+  data = df_alternerend,
+  family = "binomial",
+  control = glmerControl(optimizer = "bobyqa", optCtrl =
+                           list(maxfun = 100000))
+)
+summary(model_mixed_alternance_only_4)
+model_mixed_alternance_only_4 %>% 
+  ggeffect(terms = c("p_a", "dominance")) %>% plot()
