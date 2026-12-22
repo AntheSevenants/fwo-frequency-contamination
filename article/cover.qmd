@@ -50,7 +50,7 @@ format:
 editor: source
 title-block-banner: true
 bibliography: references.bib
-toc: true
+toc: false
 toc-depth: 4
 toc-location: left
 tbl-cap-location: bottom
@@ -64,11 +64,13 @@ execute:
 
 Dear editor-in-chief,
 
-We would like to submit our article ``Comparing explanations for constructional contamination using agent-based simulation and corpora'' for publication in the Cognitive Linguistics journal. In our article, we evaluate two possible explanations for constructional contamination [@pijpops_constructional_2016; @hilpert_case_2022; @delaby_constructional_2026]. We first implement the explanations in two agent-based models. This allows us to validate whether both explanations are at least in principle capable of generating an effect of constructional contamination [cf. @leclercq_principle_2025], and we find that this is indeed the case for both. 
+We would like to submit our article "Comparing explanations for constructional contamination using agent-based simulation and corpora" for publication in the Cognitive Linguistics journal. In our article, we evaluate two possible explanations for constructional contamination [@pijpops_constructional_2016; @hilpert_case_2022; @delaby_constructional_2026]. We first implement the explanations in two agent-based models. This allows us to validate whether both explanations are at least in principle capable of generating an effect of constructional contamination [cf. @leclercq_principle_2025], and we find that this is indeed the case for both. 
 
 We devise a corpus study to test the predictions from our simulations on empirical data. Because our simulations predict that the two mechanisms yield different correlations between the relative frequencies of the contaminating and target constructions and the strength of the contamination effect, we can use a corpus study to verify which of the two explanations aligns most with reality. We reuse a dataset from @pijpops_constructional_2016 and find support for the chunking-motivated explanation of constructional contamination.
 
 We think our article is a valuable contribution to Cognitive Linguistics for several reasons. First of all, our study tries to assess in what way language users perceive and then store constructions in the brain, i.e. either by parsing utterances fully, or by making use of (partially) unanalysed chunks [@dabrowska_recycling_2014]. This helps us better understand the cognitive reality of language. Second, our study shows one way to mitigate the criticism by @dabrowska_cognitive_2016 [483] that cognitive linguistics is occupied too much with hypothesis generation rather than hypothesis testing. With our use of computer simulations to make hypotheses more specific, followed by a corpus study to check the hypotheses, we show that a two-tiered methodology can be worthwhile to make more precise claims about phenomena in cognitive linguistics. Because this kind of methodology is currently the exception rather than the rule, we are convinced that our approach will be especially of interest to the audience of Cognitive Linguistics.
 
-Many thanks in advance
+Many thanks in advance,  
 Anthe Sevenants, Dirk Speelman, Freek Van de Velde and Dirk Pijpops
+
+## References

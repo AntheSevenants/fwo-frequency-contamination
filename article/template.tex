@@ -49,10 +49,20 @@
 \booltrue{anonymous}
 
 \ifbool{anonymous}{
-    \newcommand{\repoLink}{TODO}
+    \newcommand{\repoLink}{https://osf.io/95eth/overview?view\_only=2aff7458a77c40ee8091757c67127a05}
 }{
     \newcommand{\repoLink}{https://github.com/AntheSevenants/fwo-frequency-contamination}
 }
+
+% Mouton weird numbering
+\titleformat{\section}{\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{}{\thesubsection.}{1em}{\itshape}
+\titleformat{\subsubsection}[runin]{}{\thesubsubsection.}{1em}{\itshape}[.]
+\titlespacing{\subsubsection}
+  {0em}% left
+  {3.25ex plus 1ex minus .2ex}% before
+  {1em}% after
+
 
 % Quarto bs
 \usepackage{longtable}
@@ -64,6 +74,11 @@
 \renewcommand\subsectionautorefname{Section}
 \renewcommand\subsubsectionautorefname{Section}
 \renewcommand\appendixautorefname{Appendix}
+}
+
+% DGM stylesheet things %
+\renewcommand*{\finalnamedelim}{%
+        \addspace and \addspace%
 }
 
 \begin{document}
