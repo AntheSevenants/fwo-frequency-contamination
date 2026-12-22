@@ -181,7 +181,7 @@ In the next section, we build agent-based simulations for both explanations. The
 
 ## Agent-based simulations
 
-Agent-based models [@steels_modeling_2011; @ohmer_communication_2025] allow us to program virtual people, also called "agents", in a virtual world. Then, we have these agents communicate with each other according to predefined rules, a step which is often called a "language game" [@smith_models_2014]. Communication between agents is relatively simple, but this is by design. By stripping the model world of the noise typically associated with the real world, we can better focus on the problem at hand [@ohmer_communication_2025, 313], in this case constructional contamination. For us, this means that the vocabulary of the agents as well as their cognitive capacities will be limited to what is relevant for constructional contamination. As a result of the communication between agents, we expect specific behaviour to arise, i.e. a boost to $TX$ or to $C$. The big advantage of using an agent-based model for this purpose is that, while the model world is of course simplified, the causality in the small model world is guaranteed. By switching out different parameters in the model (i.e. the frequency distribution between $T$ and $C$, the distribution between $TX$ and $TY$), we can directly assess the impact of different parameter values on the simulation outcome, which in turn allows us to reason about these aspects in the inner workings of constructional contamination.
+Agent-based models [@steels_modeling_2011; @ohmer_communication_2025] allow us to program virtual people, also called "agents", in a virtual world. Then, we have these agents communicate with each other according to predefined rules, a step which is often called a "language game" [@smith_models_2014]. Communication between agents is relatively simple, but this is by design. By stripping the model world of the noise typically associated with the real world, we can better focus on the problem at hand [@ohmer_communication_2025, 313], in this case constructional contamination. For us, this means that the vocabulary of the agents as well as their cognitive capacities will be limited to what is relevant for constructional contamination. As a result of the communication between agents, we expect specific behaviour to arise, i.e. a boost to $TX$ or to $C$. The big advantage of using an agent-based model for this purpose is that, while the model world is of course simplified, the causality in the small model world is guaranteed. By switching out different parameters in the model (i.e. the frequency distribution between $T$ and $C$, the distribution between $TX$ and $TY$), we can directly assess the impact of different parameter values on the simulation outcome, which in turn allows us to reason about these aspects in the inner workings of constructional contamination. These different parameter values can represent different alternations, different language varieties, different lexemes, etc.
 
 In the next two sections, we will detail how we built both the chunking-driven model and the misinterpretation-driven model. Both models were implemented using Python and the MESA library [@kazil_utilizing_2020]. Gemma 4 26B A4B[^gemma-link] was used for help with programming \(i.e. how to stack vectors in numpy?\), but generated code was never used as-is. All source code is available online.[^github-link]
 
@@ -518,10 +518,11 @@ ratios_friendly %>% slice_head(n = 10)
 df$p_t_centred <- df$p_t - mean(df$p_t)
 
 df_only_variation <- df[df$Construction == "part-gen",]
+df_only_variation$dominance <- factor(df_only_variation$dominance,
+                                       levels=c("T", "C"))
 
 model_mixed <- glmer(
-  S ~ p_t_centred * dominance + Variety + Register +
-    Frequencylog + (1 | Quantifier) + (1 | Adjective),
+  S ~ p_t * dominance + Variety + Register + Frequencylog + (1 | Phrase),
   data = df_only_variation,
   family = "binomial",
   control = glmerControl(optimizer = "bobyqa", optCtrl =
@@ -544,15 +545,14 @@ regression_output_df <- model_mixed %>% format_table()
 regression_output_df$Predictor <- 
   c("(Intercept)", 
   "p(T)",
-  "Dominance: *T*",
+  "Dominance: *C*",
   "Variety: *NL*",
   "Register: *E-mail*",
   "Register: *Mass newspapers*",
   "Register: *Quality newspapers*",
   "Frequency",
   "p(T) $\\times$ Dominance: T",
-  "Random effect: Adjective",
-  "Random effect: Quantifier")
+  "Random effect: Phrase")
 regression_output_df
 ```
 
@@ -562,7 +562,7 @@ regression_output_df
 #| fig-cap: "A visualisation of the interaction between $p(T)$ and dominance in the logistic regression. For both dominance contexts, more $p(T)$ equals a lower probability for contamination."
 
 # Generate the effect object
-eff <- ggeffect(model_mixed, terms = c("p_t_centred", "dominance"))
+eff <- ggeffect(model_mixed, terms = c("p_t", "dominance"))
 
 # Convert to data frame to manipulate
 eff_df <- as.data.frame(eff)
@@ -573,7 +573,7 @@ mean_p_t <- mean(df$p_t, na.rm = TRUE)
 eff_df$original_x <- eff_df$x + mean_p_t
 
 # Plot using the new column
-ggplot(eff_df, aes(x = original_x, y = predicted, group = group, color = group)) +
+ggplot(eff_df, aes(x = x, y = predicted, group = group, color = group)) +
   geom_line() +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high, fill = group), alpha = 0.2, color = NA) +
   scale_y_continuous(labels = scales::percent) + 
